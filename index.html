@@ -2749,7 +2749,7 @@ function clean(html){
 
 /* ====================== GITHUB PAGES ====================== */
 const GH={owner:'isma29z',repo:'mes-cours',path:'content.json',branch:'main'};
-const ghMode=/github\.io$/.test(location.hostname)||store.get('lx-gh-test')==='1';
+const ghMode=/(github\.io|pages\.dev)$/.test(location.hostname)||store.get('lx-gh-test')==='1';
 let ghToken=store.get('lx-gh-token')||'';
 async function ghLoad(){try{const r=await fetch('content.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const c=await r.json();
  if(c.site){CACHE['site__config']=c.site;SITE=c.site;FROMDB['site__config']=true;}
