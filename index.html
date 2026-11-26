@@ -196,7 +196,7 @@ body.editing{padding-bottom:90px}
 </head>
 <body>
 <div class="wrap" id="main"></div>
-<div class="wrap"><footer>Site de révision BTS CIEL 1 — contenus fidèles aux cours, reformulés pour réviser. Le terminal Linux est une simulation pédagogique : en cas de doute, la VM fait foi. <a href="#" id="ghlogin" hidden style="color:inherit">Admin</a></footer>
+<div class="wrap"><footer><span id="egg" title="">fait à Chelles avec <b id="cup" style="cursor:default;user-select:none">☕</b> et beaucoup trop de <code>man</code></span> <span id="eggmsg" style="opacity:0;transition:opacity .6s;font-family:'JetBrains Mono',monospace;color:var(--teal)"></span> <a href="#" id="ghlogin" hidden style="color:inherit">Admin</a></footer>
 <div class="card" id="ghbox" hidden style="max-width:520px"><form id="ghform"><p><b>Connexion admin</b> — colle ton jeton GitHub (il reste enregistré seulement dans ce navigateur).</p><input id="ghtok" type="password" autocomplete="off" style="width:100%;min-height:44px;font:15px Inter;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)"><p style="margin-top:10px"><button class="btn">Se connecter</button> <span id="ghmsg" style="color:var(--mute);font-size:14px"></span></p></form></div></div>
 <div id="admin" hidden><button id="aedit">✎ Modifier le site</button><button id="asave" hidden>Enregistré</button><button id="acancel" hidden>Annuler</button><span id="astatus"></span></div>
 <section id="termsec" hidden>
@@ -3222,5 +3222,6 @@ render();
 })();
 }
 </script>
+<script>(()=>{let n=0,t;const c=document.getElementById('cup'),m=document.getElementById('eggmsg');const L=['$ sudo réussir-le-DS','[sudo] mot de passe pour etudiant : ********','etudiant n\'appartient pas au fichier sudoers. Cet incident sera signalé à M. Leroy. 👀'];c&&c.addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,1500);if(n<5)return;n=0;let i=0;m.style.opacity=1;(function s(){m.textContent=L[i];if(++i<L.length)setTimeout(s,1300);else setTimeout(()=>m.style.opacity=0,4500)})()})})()</script>
 </body>
 </html>
