@@ -185,6 +185,13 @@ body.editing{padding-bottom:90px}
 .rich:focus{border-color:var(--teal);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 25%,transparent)}
 .tpe>summary{cursor:pointer;list-style:none}.tpe>summary::-webkit-details-marker{display:none}
 .resetbox{margin:26px 0 0;color:var(--mute);font-size:13.5px}
+
+/* v2 icônes + surtitre */
+.eyebrow{background:linear-gradient(90deg,#7dd3fc,#a78bfa 60%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.85}
+:root[data-theme=light] .eyebrow{background-image:linear-gradient(90deg,#0369a1,#6d28d9)}
+.ico{width:44px;height:44px;border-radius:50%;background:transparent;border:1px solid color-mix(in srgb,var(--c,var(--teal)) 45%,transparent);box-shadow:inset 0 0 14px color-mix(in srgb,var(--c,var(--teal)) 18%,transparent);transition:transform .25s,box-shadow .25s}
+.ico svg{width:20px;height:20px;stroke-width:1.5}
+.mcard:hover .ico{transform:rotate(-8deg) scale(1.06);box-shadow:inset 0 0 18px color-mix(in srgb,var(--c,var(--teal)) 30%,transparent),0 0 14px color-mix(in srgb,var(--c,var(--teal)) 25%,transparent)}
 </style>
 </head>
 <body>
