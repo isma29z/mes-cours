@@ -159,11 +159,14 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 .phead{padding:clamp(18px,3vw,36px) 0 0}
 .qn{font:600 12.5px "JetBrains Mono",monospace;color:var(--rouille);margin-bottom:6px}.qn span{color:var(--mute);font-family:Inter}
 /* admin */
-#admin{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:#141a24;color:#e7eaef;border-radius:14px;padding:8px 10px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px)}
+html{overflow-anchor:none}
+#admin{position:static;display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap;max-width:1000px;margin:0 auto;padding:8px 20px 0;font:500 12.5px Inter,sans-serif;color:var(--muted,#6b7280)}
+#admin:has(#aedit.on){position:sticky;top:0;z-index:50;background:var(--bg,#0e1116);padding:8px 20px;border-bottom:1px solid rgba(127,127,127,.18);backdrop-filter:blur(8px)}
 #admin[hidden]{display:none}
-#admin button{font:600 14px Inter,sans-serif;border-radius:10px;padding:9px 14px;min-height:42px;cursor:pointer;border:1px solid #2f3b4f;background:#1e2633;color:#e7eaef}
-#admin button.on{background:#7a4a2e;border-color:#7a4a2e}
-#admin #asave{background:var(--teal);border-color:var(--teal);color:#fff}
+#admin button{font:500 12.5px Inter,sans-serif;border-radius:999px;padding:4px 12px;min-height:28px;cursor:pointer;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;opacity:.8;transition:opacity .2s,border-color .2s}
+#admin button:hover{opacity:1;border-color:var(--teal)}
+#admin button.on{background:#7a4a2e;border-color:#7a4a2e;color:#fff;opacity:1}
+#admin #asave{background:var(--teal);border-color:var(--teal);color:#fff;opacity:1}
 #admin #asave:disabled{opacity:.55;cursor:default}
 #astatus{font-size:13px;color:#9aa4b2;padding:0 6px}
 body.editing{padding-bottom:90px}
@@ -197,10 +200,11 @@ body.editing{padding-bottom:90px}
 </style>
 </head>
 <body>
+<div id="admin" hidden><button id="aedit">✎ Modifier le site</button><button id="asave" hidden>Enregistré</button><button id="acancel" hidden>Annuler</button><span id="astatus"></span></div>
 <div class="wrap" id="main"></div>
 <div class="wrap"><footer><span id="egg" title="">fait à Chelles avec <b id="cup" style="cursor:default;user-select:none">☕</b> et beaucoup trop de <code>man</code></span>  <a href="#" id="ghlogin" hidden style="color:inherit">Admin</a></footer>
 <div class="card" id="ghbox" hidden style="max-width:520px"><form id="ghform"><p><b>Connexion admin</b></p><input id="ghtok" type="password" autocomplete="off" style="width:100%;min-height:44px;font:15px Inter;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)"><p style="margin-top:10px"><button class="btn">Se connecter</button> <span id="ghmsg" style="color:var(--mute);font-size:14px"></span></p></form></div></div>
-<div id="admin" hidden><button id="aedit">✎ Modifier le site</button><button id="asave" hidden>Enregistré</button><button id="acancel" hidden>Annuler</button><span id="astatus"></span></div>
+
 <section id="termsec" hidden>
     <p class="sub">Un faux Debian 13 dans ton navigateur, avec les fichiers des TP (~/tp), les comptes root:root et eleve:eleve, et plus de 200 commandes. Jokers, guillemets, redirections, tubes, su, adduser, nano : tout réagit comme en vrai. Ta session est gardée sur ton appareil.</p>
   <div class="termgrid">
@@ -2849,7 +2853,7 @@ async function go(s,t){
  if(DIRTY.size&&editMode)await saveAll();
  route={s,t:t||'cours'};const h=s==='accueil'?'accueil':s+(route.t!=='cours'?'-'+route.t:'');
  try{history.replaceState(null,'','#'+h);}catch(e){location.hash=h;}
- render();window.scrollTo({top:0});
+ render();window.scrollTo({top:0});requestAnimationFrame(()=>window.scrollTo({top:0}));
 }
 window.addEventListener('hashchange',()=>{const r=parseHash();if(r.s!==route.s||r.t!==route.t){route=r;render();}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const [s,t]=a.dataset.go.split('|');go(s,t);});
