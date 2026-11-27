@@ -83,7 +83,9 @@ th{font-size:12.5px;letter-spacing:.02em;color:var(--mute);font-weight:600}
 .opt:disabled{cursor:default}
 .exp{font-size:14.5px;color:var(--mute);margin:10px 0 0;padding-left:12px;border-left:2px solid var(--line);display:none}
 .exp.on{display:block}
-.score{position:sticky;bottom:12px;z-index:5;background:var(--teal);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;display:inline-flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.score{position:fixed;right:22px;bottom:22px;z-index:20;color:#fff;font-weight:700;cursor:pointer;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--teal) 79%,transparent 80% 100%),conic-gradient(#fff var(--pct,0%),rgba(255,255,255,.25) 0);box-shadow:0 8px 24px rgba(0,0,0,.28);transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s,border-radius .35s,padding .35s,transform .2s;overflow:hidden;padding:0}
+.score:not(.open):hover{transform:scale(1.08)}.score .sc-mini{font-size:16px;line-height:1;text-align:center}.score .sc-mini i{font-style:normal;font-size:11px;opacity:.8}.score .sc-full{display:none;gap:12px;align-items:center;flex-wrap:wrap;white-space:nowrap}
+.score.open{width:auto;max-width:calc(100vw - 44px);height:auto;border-radius:14px;padding:10px 12px 10px 16px;background:var(--teal);cursor:default}.score.open .sc-mini{display:none}.score.open .sc-full{display:inline-flex;animation:scin .3s ease}@keyframes scin{from{opacity:0}to{opacity:1}}.score .sc-x{font-size:18px;padding:4px 10px!important}
 .score button{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;font:600 13px Inter;min-height:34px}
 /* listes Q/R */
 .qa{margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
@@ -2955,9 +2957,9 @@ VIEW.qcm=(m,sec)=>{
  sec.innerHTML=`<p class="sub">Questions tirées au hasard, réponses mélangées : chaque tirage est différent.</p>
  <div class="tools"><select id="qcat" aria-label="Chapitre"><option value="">Tous les chapitres (${bank.length})</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
  <select id="qnb" aria-label="Nombre"><option>10</option><option selected>20</option><option>30</option><option value="9999">Toutes</option></select><button class="btn" id="qnew">Nouveau tirage</button></div>
- <div id="qcm"></div><div class="score"><span>Score : <span id="score">0</span>/<span id="qtot">0</span> · répondu <span id="qdone">0</span></span><button id="redo">Nouveau tirage</button><button id="qfail" hidden>Refaire mes erreurs</button></div>`;
+ <div id="qcm"></div><div class="score" id="scorebox" title="Score"><span class="sc-mini"><b id="smini">0</b><i>/<span id="tmini">0</span></i></span><span class="sc-full"><span>Score : <span id="score">0</span>/<span id="qtot">0</span> · répondu <span id="qdone">0</span></span><button id="redo">Nouveau tirage</button><button id="qfail" hidden>Refaire mes erreurs</button><button class="sc-x" aria-label="Réduire">×</button></span></div>`;
  let cur=[],score=0,done=0,wrong=[];
- const upd=()=>{$('#score').textContent=score;$('#qdone').textContent=done;$('#qfail').hidden=!wrong.length||done<cur.length;};
+ const upd=()=>{$('#smini').textContent=score;$('#tmini').textContent=cur.length;const sb=$('#scorebox');sb.style.setProperty('--pct',(cur.length?done/cur.length*100:0)+'%');$('#score').textContent=score;$('#qdone').textContent=done;$('#qfail').hidden=!wrong.length||done<cur.length;};
  const fmtQ=t=>esc(t).replace(/&lt;(\/?)(b|code|i)&gt;/g,'<$1$2>');
  const newQuiz=list=>{if(!list){const c=$('#qcat').value;list=shuffle(bank.filter(q=>!c||q.c===c)).slice(0,+$('#qnb').value);}
   cur=list.map(q=>({q,order:shuffle(q.o.map((_,i)=>i))}));score=0;done=0;wrong=[];
@@ -2966,7 +2968,7 @@ VIEW.qcm=(m,sec)=>{
  $('#qcm').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i,j=+b.dataset.j;
   $$(`#qcm .opt[data-i="${i}"]`).forEach(o=>{o.disabled=true;if(+o.dataset.j===0)o.classList.add('good');});
   if(j!==0){b.classList.add('bad');wrong.push(cur[i].q);}else score++;$('#e'+i).classList.add('on');done++;upd();});
- $('#qnew').onclick=()=>newQuiz();$('#redo').onclick=()=>{newQuiz();$('#qcm').scrollIntoView({behavior:'smooth'});};
+ $('#scorebox').onclick=e=>{const sb=$('#scorebox');if(e.target.closest('.sc-x')){sb.classList.remove('open');e.stopPropagation();return;}if(!e.target.closest('button'))sb.classList.add('open');};$('#qnew').onclick=()=>newQuiz();$('#redo').onclick=()=>{newQuiz();$('#qcm').scrollIntoView({behavior:'smooth'});};
  $('#qfail').onclick=()=>{newQuiz(shuffle(wrong));$('#qcm').scrollIntoView({behavior:'smooth'});};
  $('#qcat').onchange=()=>newQuiz();$('#qnb').onchange=()=>newQuiz();newQuiz();
 };
