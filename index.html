@@ -11,7 +11,7 @@
    PICTURE: le terminal lui-même (onglet Terminal) + les blocs de commandes
    COLOUR/TYPE: palette du site (brun, noir, ocre, sarcelle), Inter + JetBrains Mono
    LAYOUT: en-tête, onglets collants, un panneau par section */
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#eef0f3,#0e1116);--paper:light-dark(#fff,#161a20);--ink:light-dark(#18202e,#e7eaef);
 --mute:light-dark(#5c6778,#9aa4b2);--line:light-dark(#dde2e8,#272e38);--noir:light-dark(#141414,#cfd6df);
 --brun:#7a4a2e;--rouille:light-dark(#a8552a,#e0895a);--ocre:#c9913d;--teal:light-dark(#2f6b68,#5fb3ad);
@@ -162,11 +162,11 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 html{overflow-anchor:none}
 .hlon .acc .body b,.hlon .acc .body strong{background:linear-gradient(transparent 52%,rgba(255,206,64,.55) 52%,rgba(255,206,64,.55) 92%,transparent 92%);padding:0 2px;border-radius:2px;color:inherit}
 .hlon .acc .body .note{border-left:4px solid #e0a800;box-shadow:inset 0 0 0 9999px rgba(255,206,64,.10)}
-.qa.work>summary{color:var(--teal)}.wz{width:100%;min-height:140px;margin-top:8px;padding:12px 14px;border:1px solid rgba(127,127,127,.35);border-radius:10px;background:var(--card,#fff);color:inherit;font:15px/1.55 Inter,system-ui,sans-serif;resize:vertical;box-sizing:border-box;outline:none}.wz:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(47,111,104,.15)}
-.cr{background:var(--card,#fff);border:1px solid rgba(127,127,127,.2);border-radius:16px;padding:28px clamp(16px,4vw,44px);margin:18px 0 32px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.qa.work>summary{color:var(--teal)}.wz{width:100%;min-height:140px;margin-top:8px;padding:12px 14px;border:1px solid rgba(127,127,127,.35);border-radius:10px;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;resize:vertical;box-sizing:border-box;outline:none}.wz:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(47,111,104,.15)}
+.cr{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px clamp(16px,4vw,44px);margin:18px 0 32px;}
 .crhead{border-bottom:2px solid var(--teal);padding-bottom:14px;margin-bottom:18px}.crkick{font:600 11.5px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#a0522d;margin:0 0 6px}.crhead h2{margin:0 0 8px;font-size:clamp(20px,3vw,26px)}.crobj{margin:4px 0}.crmeta{margin:6px 0 0;font-size:13px;opacity:.65}
 .crgal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:0 0 22px}
-.crfig{margin:12px 0;border:1px solid rgba(127,127,127,.25);border-radius:10px;overflow:hidden;background:#f6f7f9}.crfig img{display:block;width:100%;height:auto}.crfig figcaption{font-size:13px;padding:8px 12px;color:#4b5563;border-top:1px solid rgba(127,127,127,.2);background:#fff}
+.crfig{margin:12px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}.crfig img{display:block;width:100%;height:auto}.crfig figcaption{font-size:13px;padding:8px 12px;color:var(--ink);opacity:.85;border-top:1px solid var(--line);background:var(--paper)}
 .crq{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:16px 0;border-top:1px dashed rgba(127,127,127,.25)}.crq:first-of-type{border-top:0}
 .crn{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 13px Inter,sans-serif}
 .crs{font-weight:700;margin:3px 0 8px}.cra{line-height:1.6}.cra pre{white-space:pre-wrap}
