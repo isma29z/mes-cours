@@ -159,7 +159,24 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 .phead{padding:clamp(18px,3vw,36px) 0 0}
 .qn{font:600 12.5px "JetBrains Mono",monospace;color:var(--rouille);margin-bottom:6px}.qn span{color:var(--mute);font-family:Inter}
 /* admin */
-html{overflow-anchor:none}.crdl{display:inline-block;margin-top:10px;text-decoration:none}
+html{overflow-anchor:none}
+.pnote{margin:8px 0 34px}.pn-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}.pn-head h2{margin:0}.pn-maj{font-size:12.5px;opacity:.6}
+.pn-sum{border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden}.pn-sum>div{display:grid;grid-template-columns:14px 150px 1fr;gap:10px;align-items:baseline;padding:14px 18px;border-top:1px solid var(--line)}.pn-sum>div:first-child{border-top:0}
+.pn-sum .dot{width:8px;height:8px;border-radius:50%;background:#8a8f98;align-self:center}.pn-sum .dot.red{background:#ef4444}.pn-sum .k{opacity:.7;font-size:14px}.pn-sum .v{font-weight:700}.pn-sum small{display:block;font-weight:400;opacity:.65;margin-top:3px}
+@media(max-width:560px){.pn-sum>div{grid-template-columns:14px 1fr}.pn-sum .v{grid-column:2}}
+.pn-h3{display:flex;align-items:baseline;gap:8px;margin:26px 0 10px;font-size:20px}.pn-h3 span{font:500 13px "JetBrains Mono",monospace;opacity:.55}
+.pn-day{display:flex;align-items:center;gap:12px;margin:18px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}.pn-num{font:800 30px Inter,sans-serif;line-height:1}.pn-dj{display:flex;flex-direction:column;font-size:14px;line-height:1.25}.pn-dj b{font-size:15px}.pn-in{margin-left:auto;font:13px "JetBrains Mono",monospace;opacity:.6}
+.pn-card{border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:12px;background:var(--paper);margin:8px 0;padding:0}.pn-card summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.pn-card summary::-webkit-details-marker{display:none}
+.pn-type{font-weight:700;font-size:13.5px;opacity:.8}.pn-type.ctl{color:#ef4444;opacity:1}.pn-src,.pn-moi{font-size:11.5px;padding:2px 8px;border-radius:999px;background:rgba(127,127,127,.15)}.pn-moi{background:rgba(234,179,8,.18);color:#d4a017}
+.pn-tit{flex-basis:100%;font-size:16px}.pn-mat{color:var(--pc);font-weight:600;font-size:14px}.pn-body{padding:0 16px 14px;line-height:1.55;font-size:14.5px;opacity:.9}.pn-pj{opacity:.75;font-size:13px}
+.pn-add{border:1px dashed var(--line);border-radius:12px;margin:14px 0;padding:10px 14px}.pn-add summary{cursor:pointer;font-weight:600;color:var(--teal)}.pn-add form{display:grid;gap:8px;margin-top:10px}.pn-row{display:flex;gap:8px;flex-wrap:wrap}
+.pn-add input,.pn-add select,.pn-add textarea{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px Inter,sans-serif}.pn-add textarea{min-height:70px}.pn-row input[name=matiere]{flex:1;min-width:140px}
+.pn-wk{display:flex;align-items:center;gap:8px;margin-bottom:10px;font:13px "JetBrains Mono",monospace}.pn-wk span{margin-right:auto;opacity:.7}
+.pn-edt{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:14px}.pn-days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.pn-days button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:12px;border:0;background:rgba(127,127,127,.1);color:var(--ink);cursor:pointer}.pn-days button small{font-size:11px;letter-spacing:.08em;opacity:.7}.pn-days button b{font-size:20px}.pn-days button.on{background:var(--ink);color:var(--bg)}
+.pn-c{display:grid;gap:3px;border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:12px;padding:12px 14px;margin:8px 0;background:color-mix(in srgb,var(--pc) 10%,transparent)}.pn-c>b{font-size:16px}.pn-h{font:14px "JetBrains Mono",monospace;color:var(--pc)}.pn-sr{font-size:14px}.pn-sr b{font-family:"JetBrains Mono",monospace;margin-right:6px}.pn-c small{opacity:.65}
+.pn-c.ann{opacity:.55}.pn-c.ann>b{text-decoration:line-through}.pn-st{justify-self:start;font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(239,68,68,.18);color:#ef4444}.pn-empty{opacity:.65}
+.crdl{display:inline-block;margin-top:10px;text-decoration:none}
 .xw,.termwrap{border:1px solid #9a9a9a!important;border-radius:6px!important;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#10131b!important}
 .xt{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;background:linear-gradient(#e2e2e2,#d2d2d2);border-bottom:1px solid #b5b5b5;color:#3a3a3a}
 .xi{width:20px;height:16px;border-radius:2px;background:#2b2b2b;position:relative;flex:none}.xi::after{content:">_";position:absolute;left:2px;top:-1px;font:700 10px "DejaVu Sans Mono",monospace;color:#fff}
@@ -2794,7 +2811,7 @@ const DEF_SITE={titre:'Mes cours',lead:'Toutes mes matières au même endroit : 
  {id:'maths',n:'Mathématiques',r:'',p:'El Andouse',i:'math',c:'noir',g:'gen'},
  {id:'physique',n:'Physique-chimie',r:'Électricité, régime continu…',p:'',i:'phys',c:'ocre',g:'gen'}]};
 const SECS=[['cours','Cours'],['memo','Mémo'],['qcm','QCM'],['exos','Exercices'],['tp','Comptes rendus TP'],['pieges','Questions pièges'],['ds','DS'],['term','Terminal'],['sandbox','Bac à sable']];
-const EMPTY={cours:[],memo:[],qcm:[],exos:[],tp:[],pieges:[],ds:{real:'',blanc:[]}};
+const EMPTY={agenda:[],cours:[],memo:[],qcm:[],exos:[],tp:[],pieges:[],ds:{real:'',blanc:[]}};
 const DEFAULTS={reseaux:{cours:DEF_COURS,memo:MEMO,qcm:QCM_BANK,exos:EXOS,tp:TPS,pieges:PIEGES,ds:{real:DS_LEROY,blanc:DSBLANC}},
  web:{cours:WEB_COURS,memo:WEB_MEMO,qcm:WEB_QCM,exos:WEB_EXOS,tp:WEB_TPS,pieges:WEB_PIEGES,ds:{real:'',blanc:WEB_DS}},
  physique:{cours:PHYS_COURS,memo:PHYS_MEMO,qcm:PHYS_QCM,exos:PHYS_EXOS,pieges:PHYS_PIEGES,ds:{real:'',blanc:PHYS_DS}}};
@@ -2941,9 +2958,11 @@ function renderHome(){
  main().innerHTML=`<header class="hero"><p class="eyebrow">${esc(SITE.eyebrow)}</p><h1>${esc(SITE.titre)}</h1><p class="lead">${esc(SITE.lead)}</p>
  <div class="bars"></div>
  <label class="msearch"><span class="vh">Rechercher une matière</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" type="search" placeholder="Rechercher une matière, un prof…" autocomplete="off"></label></header>
+ <section class="pnote" id="pnote"></section>
  <section class="mgroup"><h2>Enseignements professionnels</h2><p class="sub2">Option Informatique et réseaux · cybersécurité</p><div class="mgrid">${grp('pro').map(card).join('')}</div></section>
  <section class="mgroup"><h2>Enseignements généraux</h2><p class="sub2">Communs à toutes les options du BTS CIEL</p><div class="mgrid">${grp('gen').map(card).join('')}</div></section>
  <p class="empty" id="hempty" hidden>Aucune matière ne correspond.</p>`;
+ renderPronote();loadPN().then(()=>{if(route.s==='accueil'&&!editMode)renderPronote();});
  $('#hq').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();let n=0;$$('.mcard').forEach(c=>{const ok=!v||c.dataset.s.includes(v);c.style.display=ok?'':'none';n+=ok;});$$('.mgroup').forEach(g=>g.style.display=[...g.querySelectorAll('.mcard')].some(c=>c.style.display!=='none')?'':'none');$('#hempty').hidden=!!n;});
 }
 function renderHomeEdit(){
@@ -3194,6 +3213,57 @@ VIEW.sandbox=(m,sec)=>{
  show();run();
 };
 EDIT.sandbox=VIEW.sandbox;
+/* ===== Accueil : Pronote + cahier de texte perso ===== */
+let PN=null,PNload=null,pnDay=null,pnWeek=0;
+const PN_COL=['#3b82f6','#eab308','#22c55e','#ef4444','#a855f7','#06b6d4','#f97316','#ec4899'];
+const pnCol=s=>{let h=0;for(const ch of String(s||''))h=(h*31+ch.charCodeAt(0))>>>0;return PN_COL[h%PN_COL.length];};
+const MABR=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const dkey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
+const hm=d=>{const x=new Date(d);return String(x.getHours()).padStart(2,'0')+'h'+String(x.getMinutes()).padStart(2,'0');};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const nice=s=>{s=String(s||'');return s.length>2&&s===s.toUpperCase()?s.charAt(0)+s.slice(1).toLowerCase():s;};
+function loadPN(){if(!PNload)PNload=fetch('pronote.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>PN=j);return PNload;}
+function renderPronote(){
+ const box=$('#pnote');if(!box)return;
+ const agenda=get('home','agenda')||[];
+ const today=new Date();today.setHours(0,0,0,0);const tk=dkey(today);
+ const dev=[...(PN&&PN.devoirs||[]).map(d=>({src:'pn',type:'Devoir',matiere:nice(d.matiere),titre:d.texte.split('\n')[0].slice(0,140),texte:d.texte,date:dkey(d.pour),pj:d.pj||[]})),
+   ...agenda.map((a,i)=>({src:'moi',i,type:a.type||'Devoir',matiere:a.matiere||'',titre:a.titre||'',texte:a.texte||'',date:a.date}))]
+   .filter(x=>x.date>=tk).sort((a,b)=>a.date.localeCompare(b.date));
+ const cours=(PN&&PN.cours)||[];
+ const in7=dkey(new Date(today.getTime()+7*864e5));
+ const nextCtl=dev.find(x=>/contr|éval|oral|ds/i.test(x.type))||null;
+ const todayC=cours.filter(c=>dkey(c.debut)===tk&&!c.annule);
+ const n7=dev.filter(x=>x.date<=in7&&x.type==='Devoir').length;
+ const dlabel=k=>{const d=new Date(k+'T00:00');return {n:d.getDate(),j:cap(JOURS[d.getDay()]),m:MOIS[d.getMonth()],diff:Math.round((d-today)/864e5)};};
+ const groups={};dev.forEach(x=>(groups[x.date]=groups[x.date]||[]).push(x));
+ const card=x=>`<details class="pn-card" style="--pc:${pnCol(x.matiere)}"><summary><span class="pn-type ${/contr|éval|oral|ds/i.test(x.type)?'ctl':''}">${esc(x.type)}</span>${x.src==='moi'?'<span class="pn-moi">ajouté par moi</span>':'<span class="pn-src">Pronote</span>'}
+  <b class="pn-tit">${esc(x.titre||x.texte.slice(0,100)||'(sans titre)')}</b><span class="pn-mat">${esc(x.matiere)}</span></summary>
+  <div class="pn-body">${esc(x.texte).replace(/\n/g,'<br>')}${x.pj&&x.pj.length?`<p class="pn-pj">📎 ${x.pj.map(esc).join(', ')}</p>`:''}${x.src==='moi'&&isAdmin?`<button class="mini danger" data-del="${x.i}">Supprimer</button>`:''}</div></details>`;
+ // emploi du temps
+ const mon=new Date(today);mon.setDate(mon.getDate()-((mon.getDay()+6)%7)+7*pnWeek);
+ const days=[0,1,2,3,4].map(i=>new Date(mon.getTime()+i*864e5));
+ if(!pnDay||!days.some(d=>dkey(d)===pnDay))pnDay=dkey(days.find(d=>dkey(d)===tk)||days[0]);
+ const dayC=cours.filter(c=>dkey(c.debut)===pnDay);
+ const maj=PN&&PN.maj?new Date(PN.maj):null;
+ box.innerHTML=`<div class="pn-head"><h2>Pronote</h2><span class="pn-maj">${maj?'mis à jour le '+maj.getDate()+' '+MOIS[maj.getMonth()]+' à '+hm(maj):'pas encore connecté'}</span></div>
+ <div class="pn-sum">
+  <div><span class="dot"></span><span class="k">Aujourd'hui</span><span class="v">${todayC.length?todayC.length+' cours · '+hm(todayC[0].debut)+' – '+hm(todayC[todayC.length-1].fin):'Rien de prévu'}</span></div>
+  <div><span class="dot red"></span><span class="k">Prochain contrôle</span><span class="v">${nextCtl?(()=>{const l=dlabel(nextCtl.date);return `${l.j} ${l.n} · ${esc(nextCtl.matiere||nextCtl.titre)}<small>${l.diff===0?"aujourd'hui":l.diff===1?'demain':'dans '+l.diff+' jours'}</small>`;})():'Aucun de prévu'}</span></div>
+  <div><span class="dot"></span><span class="k">D'ici 7 jours</span><span class="v">${n7} devoir${n7>1?'s':''} à rendre</span></div></div>
+ ${isAdmin?`<details class="pn-add"><summary>+ Ajouter au cahier de texte</summary><form id="pnform"><div class="pn-row"><input type="date" name="date" required value="${dkey(new Date(today.getTime()+864e5))}"><select name="type"><option>Devoir</option><option>Contrôle</option><option>Oral</option><option>À savoir</option></select><input name="matiere" placeholder="Matière" list="pnmat" required></div><input name="titre" placeholder="Titre (ex. Exercices 3 et 4 p. 52)" required><textarea name="texte" placeholder="Détails (optionnel)"></textarea><button class="btn">Ajouter</button><datalist id="pnmat">${[...new Set([...cours.map(c=>nice(c.matiere)),...SITE.subjects.map(s=>s.n)])].map(m=>`<option value="${esc(m)}">`).join('')}</datalist></form></details>`:''}
+ <h3 class="pn-h3">À venir <span>${dev.length}</span></h3>
+ ${dev.length?Object.keys(groups).map(k=>{const l=dlabel(k);return `<div class="pn-day"><span class="pn-num">${l.n}</span><span class="pn-dj"><b>${l.j}</b>${l.m}</span><span class="pn-in">${l.diff===0?"Aujourd'hui":l.diff===1?'Demain':'Dans '+l.diff+' j'}</span></div>${groups[k].map(card).join('')}`;}).join(''):'<p class="pn-empty">Aucun devoir à venir.</p>'}
+ <h3 class="pn-h3">Emploi du temps</h3>
+ <div class="pn-wk"><span>${days[0].getDate()} ${MABR[days[0].getMonth()]} – ${days[4].getDate()} ${MABR[days[4].getMonth()]}</span><button class="mini" data-w="-1">‹</button><button class="mini" data-w="0">Aujourd'hui</button><button class="mini" data-w="1">›</button></div>
+ <div class="pn-edt"><div class="pn-days">${days.map(d=>`<button data-d="${dkey(d)}" class="${dkey(d)===pnDay?'on':''}"><small>${JOURS[d.getDay()].slice(0,3).toUpperCase()}</small><b>${d.getDate()}</b></button>`).join('')}</div>
+ ${dayC.length?dayC.map(c=>`<div class="pn-c ${c.annule?'ann':''}" style="--pc:${pnCol(c.matiere)}"><b>${esc(nice(c.matiere))}</b>${c.annule||c.statut?`<span class="pn-st">${esc(c.statut||'Annulé')}</span>`:''}<span class="pn-h">${hm(c.debut)} – ${hm(c.fin)}</span><span class="pn-sr"><b>${esc(c.salle)}</b> ${esc(c.prof)}</span>${c.groupe?`<small>${esc(c.groupe)}</small>`:''}</div>`).join(''):`<p class="pn-empty">${cours.length?'Pas de cours ce jour-là.':'L\'emploi du temps apparaîtra quand Pronote sera connecté.'}</p>`}</div>`;
+ box.querySelector('.pn-days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;pnDay=b.dataset.d;renderPronote();});
+ box.querySelector('.pn-wk').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=+b.dataset.w;pnWeek=w===0?0:pnWeek+w;pnDay=null;renderPronote();});
+ box.addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;e.preventDefault();const A=draft('home','agenda');A.splice(+b.dataset.del,1);touch('home','agenda');await saveAll();renderPronote();});
+ const f=$('#pnform');if(f)f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const A=draft('home','agenda');A.push({date:d.date,type:d.type,matiere:d.matiere.trim(),titre:d.titre.trim(),texte:d.texte.trim()});A.sort((a,b)=>a.date.localeCompare(b.date));touch('home','agenda');await saveAll();renderPronote();};
+}
 /* ======================== TERMINAL ======================== */
 const screen=$('#screen'),input=$('#cmd'),ps=$('#ps');
 let saved=null;try{const s=store.get('lx-sim2');if(s)saved=JSON.parse(s);}catch(e){saved=null;}
