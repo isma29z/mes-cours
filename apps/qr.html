@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lire un QR code</title>
+<style>
+:root{color-scheme:dark}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#0f1218;color:#e8eaf0;padding:24px;max-width:640px;margin:auto}
+h1{font-size:1.5rem}label.b,button{display:inline-block;background:#e8eaf0;color:#0f1218;border:0;border-radius:12px;padding:14px 20px;font-weight:600;font-size:1rem;cursor:pointer}
+textarea{width:100%;box-sizing:border-box;min-height:160px;background:#181c24;color:#e8eaf0;border:1px solid #2a303c;border-radius:12px;padding:12px;font:13px ui-monospace,monospace;margin:16px 0}
+.m{color:#9aa3b2}.ok{color:#6fd38a}.err{color:#ff7a7a}a{color:#8ab4ff}
+</style></head><body>
+<p><a href="../#accueil">← Retour</a></p>
+<h1>Lire un QR code</h1>
+<p class="m">Choisis la capture d'écran du QR code. Il est lu directement sur ton téléphone : rien n'est envoyé nulle part.</p>
+<label class="b">Choisir la capture<input id="f" type="file" accept="image/*" hidden></label>
+<p id="st" class="m"></p>
+<textarea id="out" readonly placeholder="Le texte du QR code apparaîtra ici"></textarea>
+<button id="cp" hidden>Copier le texte</button>
+<p class="m" id="nx" hidden>Ensuite : <a href="https://github.com/isma29z/mes-cours/actions/workflows/pronote.yml" target="_blank" rel="noopener">GitHub → Run workflow</a>, colle dans <b>qr</b>, ton code dans <b>pin</b>.</p>
+<script src="jsQR.js"></script>
+<script>
+const st=document.getElementById('st'),out=document.getElementById('out'),cp=document.getElementById('cp');
+document.getElementById('f').onchange=e=>{const file=e.target.files[0];if(!file)return;st.className='m';st.textContent='Lecture…';
+ const img=new Image();img.onload=()=>{
+  let res=null;for(const sc of [1,0.5,0.75,1.5]){const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+   const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height);
+   res=jsQR(d.data,c.width,c.height,{inversionAttempts:'attemptBoth'});if(res)break;}
+  URL.revokeObjectURL(img.src);
+  if(!res){st.className='err';st.textContent='QR code introuvable. Reprends une capture où le QR code est bien entier.';return;}
+  out.value=res.data;cp.hidden=false;document.getElementById('nx').hidden=false;
+  const good=res.data.trim().startsWith('{');st.className=good?'ok':'err';
+  st.textContent=good?'QR code lu ✓ Appuie sur « Copier le texte ».':'Lu, mais ce n\'est pas le QR code Pronote attendu.';
+ };img.src=URL.createObjectURL(file);};
+cp.onclick=async()=>{try{await navigator.clipboard.writeText(out.value);}catch(e){out.select();document.execCommand('copy');}cp.textContent='Copié ✓';};
+</script></body></html>
