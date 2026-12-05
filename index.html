@@ -252,6 +252,7 @@ body.editing{padding-bottom:90px}
 .ico{width:44px;height:44px;border-radius:50%;background:transparent;border:1px solid color-mix(in srgb,var(--c,var(--teal)) 45%,transparent);box-shadow:inset 0 0 14px color-mix(in srgb,var(--c,var(--teal)) 18%,transparent);transition:transform .25s,box-shadow .25s}
 .ico svg{width:20px;height:20px;stroke-width:1.5}
 .mcard:hover .ico{transform:rotate(-8deg) scale(1.06);box-shadow:inset 0 0 18px color-mix(in srgb,var(--c,var(--teal)) 30%,transparent),0 0 14px color-mix(in srgb,var(--c,var(--teal)) 25%,transparent)}
+.vmframe{width:100%;height:min(70vh,620px);border:1px solid var(--line,#2a303c);border-radius:10px;background:#10131b;display:block;margin-top:10px}
 </style>
 </head>
 <body>
@@ -2810,7 +2811,7 @@ const DEF_SITE={titre:'Mes cours',lead:'Toutes mes matières au même endroit : 
  {id:'anglais',n:'Anglais',r:'Langue vivante',p:'Kyte',i:'lang',c:'teal',g:'gen'},
  {id:'maths',n:'Mathématiques',r:'',p:'El Andouse',i:'math',c:'noir',g:'gen'},
  {id:'physique',n:'Physique-chimie',r:'Électricité, régime continu…',p:'',i:'phys',c:'ocre',g:'gen'}]};
-const SECS=[['cours','Cours'],['memo','Mémo'],['qcm','QCM'],['exos','Exercices'],['tp','Comptes rendus TP'],['pieges','Questions pièges'],['ds','DS'],['term','Terminal'],['sandbox','Bac à sable']];
+const SECS=[['cours','Cours'],['memo','Mémo'],['qcm','QCM'],['exos','Exercices'],['tp','Comptes rendus TP'],['pieges','Questions pièges'],['ds','DS'],['term','Terminal'],['sandbox','Bac à sable'],['vm','Vraie VM Linux']];
 const EMPTY={agenda:[],cours:[],memo:[],qcm:[],exos:[],tp:[],pieges:[],ds:{real:'',blanc:[]}};
 const DEFAULTS={reseaux:{cours:DEF_COURS,memo:MEMO,qcm:QCM_BANK,exos:EXOS,tp:TPS,pieges:PIEGES,ds:{real:DS_LEROY,blanc:DSBLANC}},
  web:{cours:WEB_COURS,memo:WEB_MEMO,qcm:WEB_QCM,exos:WEB_EXOS,tp:WEB_TPS,pieges:WEB_PIEGES,ds:{real:'',blanc:WEB_DS}},
@@ -2947,10 +2948,10 @@ function render(){
  updBar();
 }
 function iconSvg(i){return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]||ICONS.star}</svg>`;}
-function countOf(id){let n=0;for(const [sec] of SECS){if(sec==='term'||sec==='memo'||sec==='sandbox')continue;const v=get(id,sec);n+=sec==='ds'?(v.blanc.length+(v.real?1:0)):v.length;}return n;}
+function countOf(id){let n=0;for(const [sec] of SECS){if(sec==='term'||sec==='memo'||sec==='sandbox'||sec==='vm')continue;const v=get(id,sec);n+=sec==='ds'?(v.blanc.length+(v.real?1:0)):v.length;}return n;}
 
 /* ---------- applications ---------- */
-const APPS=[{id:'pronote',n:'Pronote',r:'Devoirs, emploi du temps et cahier de texte',i:'cal',c:'teal'},{id:'ubuntu',n:'Ubuntu Web',r:'Bureau Ubuntu dans le navigateur',href:'apps/ubuntu.html',c:'rouille'}];
+const APPS=[{id:'pronote',n:'Pronote',r:'Devoirs, emploi du temps et cahier de texte',i:'cal',c:'teal'},{id:'linux',n:'Micro Linux',r:'Vraie VM Linux dans le navigateur',href:'apps/linux/',c:'teal'},{id:'ubuntu',n:'Ubuntu Web',r:'Bureau Ubuntu dans le navigateur',href:'apps/ubuntu.html',c:'rouille'}];
 function appCard(a){return `<a class="mcard" ${a.href?`href="${a.href}"`:`href="#${a.id}" data-go="${a.id}"`} style="--c:${COLORS[a.c]||COLORS.teal}" data-s="${esc((a.n+' '+a.r).toLowerCase())}">
   <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${a.href?'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3M12 15h5"/>':'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>'}</svg></span><span style="flex:1"><h3>${esc(a.n)}</h3><p class="prof">${esc(a.r)}</p><span class="mtag ok">Ouvrir</span></span></a>`;}
 function renderPronotePage(){
@@ -3002,7 +3003,7 @@ function renderHomeEdit(){
 function draftSite(){if(DRAFT['site__config']===undefined)DRAFT['site__config']=clone(SITE);SITE=DRAFT['site__config'];return SITE;}
 
 /* ---------- page matière ---------- */
-function tabsOf(m){return SECS.filter(([s])=>{if(s==='term')return !!m.term;if(s==='sandbox')return m.id==='web'||!!m.sandbox;if(s==='memo')return (!!m.memo||!!(DEFAULTS[m.id]&&DEFAULTS[m.id].memo))&&(editMode||get(m.id,s).length);if(editMode)return true;const v=get(m.id,s);return s==='ds'?(v.real||v.blanc.length):v.length;});}
+function tabsOf(m){return SECS.filter(([s])=>{if(s==='term'||s==='vm')return !!m.term;if(s==='sandbox')return m.id==='web'||!!m.sandbox;if(s==='memo')return (!!m.memo||!!(DEFAULTS[m.id]&&DEFAULTS[m.id].memo))&&(editMode||get(m.id,s).length);if(editMode)return true;const v=get(m.id,s);return s==='ds'?(v.real||v.blanc.length):v.length;});}
 function renderSubject(){
  const m=subj(route.s);SECS.forEach(([s])=>{if(s!=='term')watch(m.id+'__'+s);});
  const tabs=tabsOf(m);if(!tabs.some(([s])=>s===route.t))route.t=tabs[0]?tabs[0][0]:'cours';
@@ -3018,6 +3019,7 @@ function renderSubject(){
  const sec=$('#sec');
  if(!tabs.length){sec.innerHTML=`<div class="card"><p>Cette matière n'a pas encore de contenu.</p></div>`;return;}
  if(route.t==='sandbox'){VIEW.sandbox(m,sec);return;}
+ if(route.t==='vm'){sec.innerHTML=`<p class="sub2">Une vraie machine Linux (Alpine, noyau 6.12) qui démarre dans ton navigateur : les commandes, les droits et les messages d'erreur sont les vrais. Connecté en <code>user</code> ; <code>su -</code> pour passer root (mot de passe <code>root</code>). Rien n'est enregistré quand tu quittes. <a href="apps/linux/" target="_blank" rel="noopener">Ouvrir en plein écran ↗</a></p><iframe class="vmframe" src="apps/linux/?embed" title="Micro Linux" allow="clipboard-read; clipboard-write"></iframe>`;return;}
  const fn=(editMode?EDIT:VIEW)[route.t];
  if(route.t==='term'){sec.appendChild($('#termsec'));$('#termsec').hidden=false;setTimeout(()=>{$('#cmd').focus({preventScroll:true});scrollBottom();},60);return;}
  fn(m,sec);

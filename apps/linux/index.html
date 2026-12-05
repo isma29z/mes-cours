@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Micro Linux — VM en ligne</title>
+<link rel="stylesheet" href="xterm.css">
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#0b0d12;color:#e8eaf0;font:15px/1.5 system-ui,sans-serif}
+body{display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #1d222c;flex-wrap:wrap}
+.top a{color:#8ab4ff;text-decoration:none}.top h1{font-size:1rem;margin:0;font-weight:650}
+.st{color:#9aa3b2;font-size:.85rem;margin-left:auto}
+button{background:#1a1f29;color:#e8eaf0;border:1px solid #2a303c;border-radius:9px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+button:hover{background:#232a36}
+.win{flex:1;display:flex;flex-direction:column;margin:12px;border-radius:10px;overflow:hidden;border:1px solid #1d222c;min-height:0}
+.bar{background:#2b2e36;color:#cfd3dc;font-size:.8rem;padding:6px 12px;display:flex;gap:8px;align-items:center}
+.dot{width:11px;height:11px;border-radius:50%;background:#555}
+#term{flex:1;background:#10131b;padding:6px 4px 4px 8px;min-height:0}
+.boot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#10131b;color:#9aa3b2;font-size:.9rem}
+.wrap{position:relative;flex:1;display:flex;min-height:0}
+.prog{width:220px;height:4px;background:#1d222c;border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:#6fd38a;transition:width .2s}
+.help{font-size:.8rem;color:#7d8696;padding:0 16px 10px}
+.help code{background:#1a1f29;padding:1px 5px;border-radius:4px;color:#cfd3dc}
+body.embed .top,body.embed .help{display:none}body.embed .win{margin:0;border:0;border-radius:0}
+</style></head><body>
+<div class="top"><a href="../../#accueil" target="_top">← Retour</a><h1>Micro Linux</h1><span class="st" id="st">Démarrage…</span><button id="rb">Redémarrer</button></div>
+<div class="win"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:6px">Terminal — user@micro-linux</span></div>
+<div class="wrap"><div id="term"></div><div class="boot" id="boot"><span id="bt">Téléchargement de la VM (≈ 18 Mo)…</span><div class="prog"><i id="pg"></i></div></div></div></div>
+<p class="help">Vraie VM Linux (Alpine, noyau 6.12) qui tourne dans ton navigateur. Utilisateur <code>user</code> / <code>user</code>, administrateur : <code>su -</code> (mot de passe <code>root</code>). Éditeur : <code>vi</code>. Pas d'Internet dans la VM, et tout est remis à zéro quand tu fermes la page.</p>
+<script src="xterm.js"></script><script src="addon-fit.js"></script><script src="libv86.js"></script>
+<script>
+if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');
+const st=document.getElementById('st'),boot=document.getElementById('boot'),bt=document.getElementById('bt'),pg=document.getElementById('pg');
+const term=new Terminal({fontFamily:'"DejaVu Sans Mono",Menlo,Consolas,monospace',fontSize:14,cursorBlink:true,
+ theme:{background:'#10131b',foreground:'#e5e5e5',green:'#5fd75f',brightGreen:'#87ff5f',blue:'#5c8cff',brightBlue:'#6fa0ff'}});
+const fit=new FitAddon.FitAddon();term.loadAddon(fit);term.open(document.getElementById('term'));fit.fit();
+let emu,ready=false;
+function start(){
+ ready=false;boot.style.display='';st.textContent='Démarrage…';term.reset();
+ const cols=term.cols,rows=term.rows;
+ emu=new V86({wasm_path:'v86.wasm',memory_size:256*1024*1024,vga_memory_size:2*1024*1024,
+  bios:{url:'seabios.bin'},vga_bios:{url:'vgabios.bin'},bzimage:{url:'bzimage'},initrd:{url:'initrd.img'},
+  cmdline:`console=ttyS0,115200 quiet loglevel=3 rdinit=/init acpi=off pci=nomsi cols=${cols} rows=${rows} now=${Math.floor(Date.now()/1000)}`,
+  autostart:true,disable_keyboard:true,disable_mouse:true,disable_speaker:true});
+ emu.add_listener('download-progress',e=>{if(e.lengthComputable){pg.style.width=Math.round(100*e.loaded/e.total)+'%';}});
+ emu.add_listener('emulator-ready',()=>{bt.textContent='Démarrage du noyau Linux…';pg.style.width='100%';});
+ emu.add_listener('serial0-output-byte',b=>{
+  if(!ready){ready=true;boot.style.display='none';st.textContent='VM allumée';term.focus();}
+  term.write(Uint8Array.of(b));});
+}
+term.onData(d=>{if(emu)emu.serial0_send(d);});
+addEventListener('resize',()=>{fit.fit();});
+document.getElementById('rb').onclick=()=>{if(emu){emu.destroy();}start();};
+start();
+</script></body></html>
