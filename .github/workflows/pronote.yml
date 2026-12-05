@@ -22,6 +22,12 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save --silent pawnote@1
+      - name: Diagnostic (accès au serveur Pronote)
+        continue-on-error: true
+        run: |
+          curl -sS -m 20 -o /tmp/p.html -w "Code HTTP : %{http_code}\n" -A "Mozilla/5.0 (iPhone) PRONOTE Mobile APP Version/2.0.11" -b "appliMobile=1" "https://0770922j.index-education.net/pronote/mobile.eleve.html?fd=1&login=true" || echo "Connexion impossible"
+          grep -o "PRONOTE [0-9.]*\|adresse IP[^<]\{0,80\}\|n'est pas disponible\|momentanément indisponible" /tmp/p.html | head -3 || true
+          curl -s -m 10 https://ipinfo.io/country || true
       - name: Récupérer Pronote
         env:
           PRONOTE_KEY: ${{ secrets.PRONOTE_KEY }}
