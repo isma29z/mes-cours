@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Micro Linux — VM en ligne</title>
+<title>Linux — VM en ligne</title>
 <link rel="stylesheet" href="xterm.css">
 <style>
 :root{color-scheme:dark}
@@ -22,11 +22,11 @@ button:hover{background:#232a36}
 .help code{background:#1a1f29;padding:1px 5px;border-radius:4px;color:#cfd3dc}
 body.embed .top,body.embed .help{display:none}body.embed .win{margin:0;border:0;border-radius:0}
 </style></head><body>
-<div class="top"><a href="../../#accueil" target="_top">← Retour</a><h1>Micro Linux</h1><span class="st" id="st">Démarrage…</span><button id="rb">Redémarrer</button></div>
-<div class="win"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:6px">Terminal — user@micro-linux</span></div>
+<div class="top"><a href="../../#accueil" target="_top">← Retour</a><h1>Linux</h1><span class="st" id="st">Démarrage…</span><button id="rb">Redémarrer</button></div>
+<div class="win"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:6px">Terminal — user@linux</span></div>
 <div class="wrap"><div id="term"></div><div class="boot" id="boot"><span id="bt">Téléchargement de la VM (≈ 18 Mo)…</span><div class="prog"><i id="pg"></i></div></div></div></div>
-<p class="help">Vraie VM Linux (Alpine, noyau 6.12) qui tourne dans ton navigateur. Utilisateur <code>user</code> / <code>user</code>, administrateur : <code>su -</code> (mot de passe <code>root</code>). Éditeur : <code>vi</code>. Pas d'Internet dans la VM, et tout est remis à zéro quand tu fermes la page.</p>
-<script src="xterm.js"></script><script src="addon-fit.js"></script><script src="libv86.js"></script>
+<p class="help">Vraie VM Linux (Alpine, noyau 6.12) qui tourne dans ton navigateur. Utilisateur <code>user</code> / <code>user</code>, administrateur : <code>su -</code> (mot de passe <code>root</code>). Éditeur : <code>vi</code>. Compilateurs : <code>gcc</code> et <code>g++</code> (ils se chargent en arrière-plan après le démarrage ; compiler un programme C++ prend environ 30 s). Pas d'Internet dans la VM, et tout est remis à zéro quand tu fermes la page.</p>
+<script src="xterm.js"></script><script src="addon-fit.js"></script><script src="libv86.js"></script><script src="xzwasm.js"></script><script src="loader.js"></script>
 <script>
 if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');
 const st=document.getElementById('st'),boot=document.getElementById('boot'),bt=document.getElementById('bt'),pg=document.getElementById('pg');
@@ -34,17 +34,26 @@ const term=new Terminal({fontFamily:'"DejaVu Sans Mono",Menlo,Consolas,monospace
  theme:{background:'#10131b',foreground:'#e5e5e5',green:'#5fd75f',brightGreen:'#87ff5f',blue:'#5c8cff',brightBlue:'#6fa0ff'}});
 const fit=new FitAddon.FitAddon();term.loadAddon(fit);term.open(document.getElementById('term'));fit.fit();
 let emu,ready=false;
+let tcBuf=null;
+async function fetchTC(){ // compilateurs gcc/g++ : téléchargés une fois, en arrière-plan
+ if(tcBuf)return tcBuf;const r=await fetch('toolchain.tar.xz');const rd=r.body.getReader();const parts=[];let n=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;if(!ready)continue;st.textContent='VM allumée · chargement de gcc/g++ '+Math.round(100*n/22937396)+' %';}
+ return tcBuf=new Blob(parts);}
+async function loadTC(e){
+ try{const blob=await fetchTC();if(e!==emu)return;
+  const stream=new xzwasm.XzReadableStream(blob.stream());
+  await tarTo9p(e,stream.getReader());if(e===emu)st.textContent='VM allumée · gcc/g++ prêts';}
+ catch(err){console.error(err);if(e===emu)st.textContent='VM allumée · gcc/g++ indisponibles';}}
 function start(){
  ready=false;boot.style.display='';st.textContent='Démarrage…';term.reset();
  const cols=term.cols,rows=term.rows;
- emu=new V86({wasm_path:'v86.wasm',memory_size:256*1024*1024,vga_memory_size:2*1024*1024,
-  bios:{url:'seabios.bin'},vga_bios:{url:'vgabios.bin'},bzimage:{url:'bzimage'},initrd:{url:'initrd.img'},
+ emu=new V86({wasm_path:'v86.wasm',memory_size:384*1024*1024,vga_memory_size:2*1024*1024,
+  bios:{url:'seabios.bin'},vga_bios:{url:'vgabios.bin'},bzimage:{url:'bzimage'},initrd:{url:'initrd.img'},filesystem:{},
   cmdline:`console=ttyS0,115200 quiet loglevel=3 rdinit=/init acpi=off pci=nomsi cols=${cols} rows=${rows} now=${Math.floor(Date.now()/1000)}`,
   autostart:true,disable_keyboard:true,disable_mouse:true,disable_speaker:true});
- emu.add_listener('download-progress',e=>{if(e.lengthComputable){pg.style.width=Math.round(100*e.loaded/e.total)+'%';}});
- emu.add_listener('emulator-ready',()=>{bt.textContent='Démarrage du noyau Linux…';pg.style.width='100%';});
+ const me=emu;emu.add_listener('emulator-ready',()=>loadTC(me));
  emu.add_listener('serial0-output-byte',b=>{
-  if(!ready){ready=true;boot.style.display='none';st.textContent='VM allumée';term.focus();}
+  if(!ready){ready=true;boot.style.display='none';if(!/prêts/.test(st.textContent))st.textContent='VM allumée';term.focus();}
   term.write(Uint8Array.of(b));});
 }
 term.onData(d=>{if(emu)emu.serial0_send(d);});

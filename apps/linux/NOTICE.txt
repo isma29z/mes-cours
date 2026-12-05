@@ -1,7 +1,10 @@
-Micro Linux — composants tiers
+Linux — composants tiers
 - Émulateur v86 (BSD-2-Clause) : https://github.com/copy/v86 — voir LICENSE-v86.txt
 - SeaBIOS / VGABIOS (LGPL-3.0) : https://www.seabios.org/
 - Noyau Linux 6.12 et paquets Alpine Linux 3.21 (GPL-2.0 et autres licences libres) :
   sources sur https://gitlab.alpinelinux.org/alpine/aports et https://git.alpinelinux.org/
   Image d'origine : paquet npm external-sandbox-v86 0.4.0 (Apache-2.0), allégée et modifiée (init, utilisateurs).
 - xterm.js (MIT) : https://github.com/xtermjs/xterm.js
+- Compilateurs GCC 11 / G++ 11, binutils 2.38 et glibc 2.35 (GPL / LGPL) : paquets i386 d'Ubuntu 22.04 (jammy),
+  sources sur https://launchpad.net/ubuntu/+source/gcc-11 , /binutils , /glibc (toolchain.tar.xz)
+- xzwasm (MIT, avec xz-embedded, domaine public) : https://github.com/SteveSanderson/xzwasm — modifié (copie des blocs décompressés)

@@ -2951,7 +2951,7 @@ function iconSvg(i){return `<svg width="24" height="24" viewBox="0 0 24 24" fill
 function countOf(id){let n=0;for(const [sec] of SECS){if(sec==='term'||sec==='memo'||sec==='sandbox'||sec==='vm')continue;const v=get(id,sec);n+=sec==='ds'?(v.blanc.length+(v.real?1:0)):v.length;}return n;}
 
 /* ---------- applications ---------- */
-const APPS=[{id:'pronote',n:'Pronote',r:'Devoirs, emploi du temps et cahier de texte',i:'cal',c:'teal'},{id:'linux',n:'Micro Linux',r:'Vraie VM Linux dans le navigateur',href:'apps/linux/',c:'teal'},{id:'ubuntu',n:'Ubuntu Web',r:'Bureau Ubuntu dans le navigateur',href:'apps/ubuntu.html',c:'rouille'}];
+const APPS=[{id:'pronote',n:'Pronote',r:'Devoirs, emploi du temps et cahier de texte',i:'cal',c:'teal'},{id:'linux',n:'Linux',r:'Vraie VM Linux dans le navigateur',href:'apps/linux/',c:'teal'}];
 function appCard(a){return `<a class="mcard" ${a.href?`href="${a.href}"`:`href="#${a.id}" data-go="${a.id}"`} style="--c:${COLORS[a.c]||COLORS.teal}" data-s="${esc((a.n+' '+a.r).toLowerCase())}">
   <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${a.href?'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3M12 15h5"/>':'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>'}</svg></span><span style="flex:1"><h3>${esc(a.n)}</h3><p class="prof">${esc(a.r)}</p><span class="mtag ok">Ouvrir</span></span></a>`;}
 function renderPronotePage(){
@@ -3019,7 +3019,7 @@ function renderSubject(){
  const sec=$('#sec');
  if(!tabs.length){sec.innerHTML=`<div class="card"><p>Cette matière n'a pas encore de contenu.</p></div>`;return;}
  if(route.t==='sandbox'){VIEW.sandbox(m,sec);return;}
- if(route.t==='vm'){sec.innerHTML=`<p class="sub2">Une vraie machine Linux (Alpine, noyau 6.12) qui démarre dans ton navigateur : les commandes, les droits et les messages d'erreur sont les vrais. Connecté en <code>user</code> ; <code>su -</code> pour passer root (mot de passe <code>root</code>). Rien n'est enregistré quand tu quittes. <a href="apps/linux/" target="_blank" rel="noopener">Ouvrir en plein écran ↗</a></p><iframe class="vmframe" src="apps/linux/?embed" title="Micro Linux" allow="clipboard-read; clipboard-write"></iframe>`;return;}
+ if(route.t==='vm'){sec.innerHTML=`<p class="sub2">Une vraie machine Linux (Alpine, noyau 6.12) qui démarre dans ton navigateur : les commandes, les droits et les messages d'erreur sont les vrais, et <code>gcc</code> / <code>g++</code> sont installés. Connecté en <code>user</code> ; <code>su -</code> pour passer root (mot de passe <code>root</code>). Rien n'est enregistré quand tu quittes. <a href="apps/linux/" target="_blank" rel="noopener">Ouvrir en plein écran ↗</a></p><iframe class="vmframe" src="apps/linux/?embed" title="Linux" allow="clipboard-read; clipboard-write"></iframe>`;return;}
  const fn=(editMode?EDIT:VIEW)[route.t];
  if(route.t==='term'){sec.appendChild($('#termsec'));$('#termsec').hidden=false;setTimeout(()=>{$('#cmd').focus({preventScroll:true});scrollBottom();},60);return;}
  fn(m,sec);
