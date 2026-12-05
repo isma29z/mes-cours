@@ -21,11 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save --silent pawnote@1.6.2
-      - name: Adapter Pawnote à Pronote 2026
-        run: |
-          sed -i 's/e.substring(e.indexOf(s)+s.length,e.indexOf(t))/e.substring(e.indexOf(s)+s.length).split(")")[0]/' node_modules/pawnote/dist/index.mjs
-          grep -q 'split(")")\[0\]' node_modules/pawnote/dist/index.mjs
+      - run: npm install --no-save --silent pawnote@npm:@blockshub/pawnote-lts@1.6.4
       - name: Récupérer Pronote
         env:
           PRONOTE_KEY: ${{ secrets.PRONOTE_KEY }}
