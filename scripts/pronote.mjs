@@ -18,8 +18,13 @@ let refresh;
 const QR = (process.env.PRONOTE_QR || "").trim(), PIN = (process.env.PRONOTE_PIN || "").trim();
 if (QR) {
   // Première connexion : QR code généré depuis Pronote (version PC) + code à 4 chiffres choisi.
+  const qr = JSON.parse(QR);
+  if (!/^\d{4}$/.test(PIN)) { console.error("Le code PIN doit faire exactement 4 chiffres."); process.exit(1); }
+  try { const d = crypto.createDecipheriv("aes-128-cbc", crypto.createHash("md5").update(PIN).digest(), Buffer.alloc(16));
+    Buffer.concat([d.update(Buffer.from(qr.login, "hex")), d.final()]); console.log("Code PIN cohérent avec le QR code.");
+  } catch { console.error("Le code PIN ne correspond pas à ce QR code : refais un QR code et tape exactement le même code."); process.exit(1); }
   const deviceUUID = crypto.randomUUID();
-  refresh = await pronote.loginQrCode(session, { deviceUUID, pin: PIN, qr: JSON.parse(QR) });
+  refresh = await pronote.loginQrCode(session, { deviceUUID, pin: PIN, qr });
   refresh = { ...refresh, deviceUUID };
   console.log("Connexion par QR code réussie.");
 } else {
