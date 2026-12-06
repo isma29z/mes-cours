@@ -42,6 +42,7 @@ ch("Conjugué et quotient", """
 <pre class="cmd">conj(z + z') = z̄ + z̄'      conj(z z') = z̄ z̄'      conj(z/z') = z̄ / z̄'
 z z̄ = a² + b²      z + z̄ = 2 Re(z)      z − z̄ = 2i Im(z)
 z réel ⇔ z̄ = z          z imaginaire pur (ou nul) ⇔ z̄ = −z</pre>
+<p class="note"><b>À retenir : z × z̄ = a² + b²</b> (toujours un nombre réel, positif). Pourquoi : (a + ib)(a − ib) = a² − (ib)² = a² − i²b² = a² + b², car i² = −1. Exemple : (3 + 2i)(3 − 2i) = 9 + 4 = 13, le i a disparu. C'est cette formule qui sert à diviser : en multipliant en bas par le conjugué, le dénominateur devient un réel.</p>
 <h3>Méthode du quotient</h3>
 <ol><li>Repérer le dénominateur et son conjugué.</li><li>Multiplier <b>en haut et en bas</b> par ce conjugué.</li><li>En bas : (a + ib)(a − ib) = a² + b², un réel.</li><li>Développer en haut et séparer partie réelle et imaginaire.</li></ol>
 <pre class="cmd">(4 + i)/(2 − 3i) = (4 + i)(2 + 3i) / (4 + 9) = (8 + 12i + 2i − 3)/13 = 5/13 + (14/13) i</pre>
