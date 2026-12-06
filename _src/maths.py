@@ -9,7 +9,7 @@ ch("Pourquoi les complexes, puissances de i", """
 <pre class="cmd">i² = −1</pre>
 <p><b>En BTS CIEL</b> : un signal sinusoïdal a deux informations (amplitude et phase), un complexe aussi (module et argument). Un seul nombre complexe résume un signal : c'est la base des calculs sur les circuits et les filtres.</p>
 <h3>Puissances de i</h3>
-<pre class="cmd">i⁰ = 1    i¹ = i    i² = −1    i³ = −i    i⁴ = 1   puis ça recommence</pre>
+<table><tr><th>Puissance</th><th>i⁰</th><th>i¹</th><th>i²</th><th>i³</th><th>i⁴</th></tr><tr><td>Valeur</td><td>1</td><td>i</td><td>−1</td><td>−i</td><td>1 (puis ça recommence)</td></tr></table>
 <p>Pour i<sup>n</sup> : on divise n par 4 et on regarde le <b>reste</b> (0 → 1, 1 → i, 2 → −1, 3 → −i).</p>
 <p>Exemple : 87 = 4 × 21 + 3, reste 3, donc i<sup>87</sup> = −i. Et 50 = 4 × 12 + 2, donc i<sup>50</sup> = −1.</p>
 """)
@@ -30,22 +30,20 @@ ch("Forme algébrique et calculs", """
 """)
 ch("Le plan complexe", """
 <p>Au nombre z = a + ib on associe le point <b>M(a ; b)</b>. z est l'<b>affixe</b> de M (et du vecteur OM), M est l'<b>image</b> de z. Axe horizontal : réels ; axe vertical : imaginaires purs.</p>
-<pre class="cmd">vecteur AB      : z_B − z_A          (arrivée moins départ)
-milieu de [AB]  : (z_A + z_B) / 2
-somme de vecteurs : on ajoute les affixes</pre>
+<table><tr><th>On cherche</th><th>Formule</th><th>Astuce</th></tr><tr><td>Affixe du vecteur AB</td><td>z_B − z_A</td><td>arrivée moins départ</td></tr><tr><td>Affixe du milieu de [AB]</td><td>(z_A + z_B) / 2</td><td>la moyenne</td></tr><tr><td>Somme de deux vecteurs</td><td>on ajoute les affixes</td><td></td></tr></table>
 <p>Exemple : z<sub>A</sub> = 3 + 2i, z<sub>B</sub> = −2 + i. AB a pour affixe −5 − i ; le milieu de [AB] a pour affixe 1/2 + 3i/2.</p>
 <p><b>Parallélogramme</b> OACB : il faut <b>OA = BC</b> en vecteurs, donc z<sub>A</sub> = z<sub>C</sub> − z<sub>B</sub>.</p>
 <p><b>Alignement</b> : A, B, C sont alignés quand (z<sub>C</sub> − z<sub>A</sub>)/(z<sub>B</sub> − z<sub>A</sub>) est un <b>réel</b>.</p>
 """)
 ch("Conjugué et quotient", """
 <p>Le <b>conjugué</b> de z = a + ib est <b>z̄ = a − ib</b> : on change seulement le signe de la partie imaginaire (symétrie par rapport à l'axe réel). L'opposé −z = −a − ib est le symétrique par rapport à O.</p>
-<p>Les propriétés du conjugué, chacune avec un exemple (z = 3 + 2i et z' = 1 − i, donc z̄ = 3 − 2i et z̄' = 1 + i) :</p>
+<p>Rappel : pour z = a + ib, Re(z) = a (partie réelle) et Im(z) = b (partie imaginaire, sans le i). Les propriétés du conjugué, chacune avec un exemple (z = 3 + 2i et z' = 1 − i, donc z̄ = 3 − 2i et z̄' = 1 + i) :</p>
 <table><tr><th>Propriété</th><th>Ce que ça veut dire</th><th>Exemple</th></tr>
 <tr><td>conj(z + z') = z̄ + z̄'</td><td>Additionner puis prendre le conjugué, ou l'inverse : même résultat.</td><td>z + z' = 4 + i → conjugué 4 − i. Et z̄ + z̄' = (3 − 2i) + (1 + i) = 4 − i.</td></tr>
 <tr><td>conj(z z') = z̄ z̄'</td><td>Pareil avec la multiplication (et la division).</td><td>z z' = 5 − i → conjugué 5 + i. Et z̄ z̄' = (3 − 2i)(1 + i) = 5 + i.</td></tr>
 <tr><td>z z̄ = a² + b²</td><td>Un complexe fois son conjugué donne un réel.</td><td>(3 + 2i)(3 − 2i) = 9 + 4 = 13.</td></tr>
-<tr><td>z + z̄ = 2 Re(z)</td><td>Les parties imaginaires s'annulent.</td><td>(3 + 2i) + (3 − 2i) = 6 = 2 × 3.</td></tr>
-<tr><td>z − z̄ = 2i Im(z)</td><td>Les parties réelles s'annulent.</td><td>(3 + 2i) − (3 − 2i) = 4i = 2i × 2.</td></tr>
+<tr><td>z + z̄ = 2a (on écrit aussi 2 Re(z))</td><td>Les parties imaginaires s'annulent.</td><td>(3 + 2i) + (3 − 2i) = 6 = 2 × 3.</td></tr>
+<tr><td>z − z̄ = 2bi (on écrit aussi 2i Im(z))</td><td>Les parties réelles s'annulent.</td><td>(3 + 2i) − (3 − 2i) = 4i = 2i × 2.</td></tr>
 <tr><td>z réel ⇔ z̄ = z</td><td>Sans partie imaginaire, le conjugué ne change rien.</td><td>z = 5 → z̄ = 5.</td></tr>
 <tr><td>z imaginaire pur ⇔ z̄ = −z</td><td>Sans partie réelle, le conjugué est l'opposé.</td><td>z = 4i → z̄ = −4i = −z.</td></tr></table>
 <p class="note"><b>À retenir : z × z̄ = a² + b²</b> (toujours un nombre réel, positif). Pourquoi : (a + ib)(a − ib) = a² − (ib)² = a² − i²b² = a² + b², car i² = −1. Exemple : (3 + 2i)(3 − 2i) = 9 + 4 = 13, le i a disparu. C'est cette formule qui sert à diviser : en multipliant en bas par le conjugué, le dénominateur devient un réel.</p>
@@ -56,10 +54,9 @@ ch("Conjugué et quotient", """
 """)
 ch("Module et distance", """
 <p>Le <b>module</b> de z = a + ib est la distance OM (Pythagore) :</p>
-<pre class="cmd">|z| = √(a² + b²) = √(z z̄)          ex. |2 − 5i| = √(4 + 25) = √29</pre>
+<table><tr><th>Formule</th><th>Exemple</th></tr><tr><td>|z| = √(a² + b²) = √(z z̄)</td><td>|2 − 5i| = √(4 + 25) = √29</td></tr></table>
 <p>On élève <b>b = −5</b> au carré, jamais −5i.</p>
-<pre class="cmd">|z z'| = |z| |z'|     |z / z'| = |z| / |z'|     |zⁿ| = |z|ⁿ     |−z| = |z̄| = |z|
-distance : AB = |z_B − z_A|</pre>
+<table><tr><th>Formule</th><th>Ce que ça veut dire</th></tr><tr><td>|z z'| = |z| × |z'|</td><td>le module d'un produit = produit des modules</td></tr><tr><td>|z / z'| = |z| / |z'|</td><td>pareil pour la division</td></tr><tr><td>|zⁿ| = |z|ⁿ</td><td>pareil pour les puissances</td></tr><tr><td>|−z| = |z̄| = |z|</td><td>l'opposé et le conjugué ont le même module</td></tr><tr><td>AB = |z_B − z_A|</td><td>la distance entre deux points</td></tr></table>
 <p class="note">Le module d'une somme n'est <b>pas</b> la somme des modules : |1 + i| = √2 mais |1| + |i| = 2. On sait seulement |z + z'| ≤ |z| + |z'|.</p>
 <p>Exemple : z<sub>A</sub> = 1 + i, z<sub>B</sub> = 4 − 3i → z<sub>B</sub> − z<sub>A</sub> = 3 − 4i → AB = √(9 + 16) = <b>5</b>.</p>
 <p><b>Produit ou puissance</b> : on ne développe pas, on combine les modules. |(1 + 2i)²/(3 − i)| = (√5)²/√10 = 5/√10.</p>
@@ -70,8 +67,7 @@ distance : AB = |z_B − z_A|</pre>
 """)
 ch("Argument et forme trigonométrique", """
 <p>L'<b>argument</b> de z ≠ 0 est l'angle (en radians) entre l'axe réel et OM, noté arg(z), connu à 2π près. On le choisit souvent dans ]−π ; π]. π rad = 180° (π/6 = 30°, π/4 = 45°, π/3 = 60°, π/2 = 90°).</p>
-<pre class="cmd">z = r (cos θ + i sin θ)    avec r = |z| et θ = arg(z)
-cos θ = a / r       sin θ = b / r</pre>
+<table><tr><th>Formule</th><th>Ce que ça veut dire</th></tr><tr><td>z = r (cos θ + i sin θ)</td><td>forme trigonométrique, avec r = |z| et θ = arg(z)</td></tr><tr><td>cos θ = a / r</td><td>pour trouver θ</td></tr><tr><td>sin θ = b / r</td><td>pour trouver θ (avec le cos)</td></tr></table>
 <table><tr><th>θ</th><td>0</td><td>π/6</td><td>π/4</td><td>π/3</td><td>π/2</td><td>π</td></tr>
 <tr><th>cos θ</th><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td><td>−1</td></tr>
 <tr><th>sin θ</th><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td><td>0</td></tr></table>
@@ -88,13 +84,9 @@ z = √6 − i√2 : r = 2√2, cos θ = √3/2, sin θ = −1/2, bas droite →
 <p>arg(z − a) = θ : <b>demi-droite</b> d'origine A, sans le point A.</p>
 """)
 ch("Forme exponentielle, Moivre, Euler", """
-<pre class="cmd">e^(iθ) = cos θ + i sin θ          z = r e^(iθ)   (r = |z|, θ = arg z)
-e^(i0) = 1    e^(iπ/2) = i    e^(iπ) = −1    e^(−iπ/2) = −i</pre>
+<table><tr><th>Formule</th><th>Ce que ça veut dire</th></tr><tr><td>e^(iθ) = cos θ + i sin θ</td><td>notation exponentielle</td></tr><tr><td>z = r e^(iθ)</td><td>forme exponentielle (r = |z|, θ = arg z)</td></tr></table><table><tr><th>Valeur</th><th>e^(i0)</th><th>e^(iπ/2)</th><th>e^(iπ)</th><th>e^(−iπ/2)</th></tr><tr><td>Résultat</td><td>1</td><td>i</td><td>−1</td><td>−i</td></tr></table>
 <h3>Règles de calcul</h3>
-<pre class="cmd">r e^(iθ) × r' e^(iθ') = r r' e^(i(θ+θ'))       (modules ×, arguments +)
-r e^(iθ) / r' e^(iθ') = (r/r') e^(i(θ−θ'))     (modules ÷, arguments −)
-(r e^(iθ))ⁿ = rⁿ e^(inθ)                       conj(r e^(iθ)) = r e^(−iθ)
-arg(−z) = arg z + π      arg(z̄) = −arg z      (toujours à 2π près)</pre>
+<table><tr><th>Opération</th><th>Formule</th><th>Règle</th></tr><tr><td>Produit</td><td>r e^(iθ) × r' e^(iθ') = r r' e^(i(θ+θ'))</td><td>modules ×, arguments +</td></tr><tr><td>Quotient</td><td>r e^(iθ) / r' e^(iθ') = (r/r') e^(i(θ−θ'))</td><td>modules ÷, arguments −</td></tr><tr><td>Puissance</td><td>(r e^(iθ))ⁿ = rⁿ e^(inθ)</td><td>module puissance n, argument × n</td></tr><tr><td>Conjugué</td><td>conj(r e^(iθ)) = r e^(−iθ)</td><td>argument changé de signe</td></tr><tr><td>Opposé</td><td>arg(−z) = arg z + π</td><td>on ajoute un demi-tour</td></tr><tr><td>Conjugué</td><td>arg(z̄) = −arg z</td><td>(arguments toujours à 2π près)</td></tr></table>
 <p>Multiplier par e<sup>iθ</sup> fait <b>tourner</b> le point de θ autour de O ; multiplier par i = quart de tour.</p>
 <p><b>Moivre</b> : (cos θ + i sin θ)<sup>n</sup> = cos(nθ) + i sin(nθ).</p>
 <pre class="cmd">(1 + i)¹⁰ = (√2 e^(iπ/4))¹⁰ = 32 e^(i 5π/2) = 32 e^(iπ/2) = 32i      (on retire un tour 2π)</pre>
@@ -102,8 +94,7 @@ arg(−z) = arg z + π      arg(z̄) = −arg z      (toujours à 2π près)</pr
 <table><tr><th>q</th><th>triangle ABC</th></tr><tr><td>i ou −i</td><td>rectangle isocèle en A</td></tr><tr><td>imaginaire pur</td><td>rectangle en A</td></tr><tr><td>|q| = 1</td><td>isocèle en A</td></tr><tr><td>e<sup>iπ/3</sup> ou e<sup>−iπ/3</sup></td><td>équilatéral</td></tr></table>
 <p><b>Suites géométriques</b> : z<sub>n+1</sub> = q z<sub>n</sub> donne z<sub>n</sub> = z<sub>0</sub> q<sup>n</sup>, |z<sub>n</sub>| = |z<sub>0</sub>| |q|<sup>n</sup> ; l'argument augmente de arg q à chaque étape (spirale ; si |q| &lt; 1 les points se rapprochent de O).</p>
 <h3>Formules d'Euler</h3>
-<pre class="cmd">cos θ = (e^(iθ) + e^(−iθ)) / 2        sin θ = (e^(iθ) − e^(−iθ)) / (2i)
-linéariser : cos²θ = (1 + cos 2θ) / 2</pre>
+<table><tr><th>Formule</th><th>Ce que ça veut dire</th></tr><tr><td>cos θ = (e^(iθ) + e^(−iθ)) / 2</td><td>formule d'Euler pour cos</td></tr><tr><td>sin θ = (e^(iθ) − e^(−iθ)) / (2i)</td><td>formule d'Euler pour sin</td></tr><tr><td>cos²θ = (1 + cos 2θ) / 2</td><td>linéariser : enlever le carré</td></tr></table>
 <p><b>Valeurs exactes par les deux formes</b> : π/12 = π/3 − π/4. (1 + i√3)/(1 + i) = √2 e<sup>iπ/12</sup> en exponentielle, et = (1 + √3)/2 + i(√3 − 1)/2 en algébrique. On compare : cos(π/12) = (√6 + √2)/4 ≈ 0,966 et sin(π/12) = (√6 − √2)/4 ≈ 0,259.</p>
 """)
 ch("Résoudre des équations", """
@@ -112,10 +103,7 @@ ch("Résoudre des équations", """
 <p><b>Avec z et z̄</b> (on ne peut pas isoler z) : on pose z = x + iy, donc z̄ = x − iy, on développe, on sépare réel et imaginaire → deux équations réelles.</p>
 <pre class="cmd">2z − z̄ = 3 + 6i : 2x + 2iy − x + iy = x + 3iy = 3 + 6i → x = 3, y = 2 → z = 3 + 2i</pre>
 <h3>Second degré à coefficients réels : az² + bz + c = 0</h3>
-<pre class="cmd">Δ = b² − 4ac
-Δ > 0 : z = (−b ± √Δ) / 2a          deux solutions réelles
-Δ = 0 : z = −b / 2a                 solution double
-Δ < 0 : z = (−b ± i√(−Δ)) / 2a      deux solutions complexes conjuguées</pre>
+<p>On calcule d'abord <b>Δ = b² − 4ac</b>.</p><table><tr><th>Signe de Δ</th><th>Solutions</th><th>Combien</th></tr><tr><td>Δ > 0</td><td>z = (−b ± √Δ) / 2a</td><td>deux solutions réelles</td></tr><tr><td>Δ = 0</td><td>z = −b / 2a</td><td>une solution double</td></tr><tr><td>Δ < 0</td><td>z = (−b ± i√(−Δ)) / 2a</td><td>deux solutions complexes conjuguées</td></tr></table>
 <pre class="cmd">z² − 2z + 5 = 0 : Δ = 4 − 20 = −16, √(−Δ) = 4 → z = (2 ± 4i)/2 = 1 ± 2i
 vérification : somme = −b/a = 2, produit = c/a = 5 = (1 + 2i)(1 − 2i) ✓</pre>
 <p class="note">On n'écrit jamais √(−16) : le symbole √ est réservé aux réels positifs. On écrit 4i.</p>
@@ -136,16 +124,11 @@ ch("Quelle forme choisir, passer de l'une à l'autre", """
 ch("Les complexes en électronique", """
 <p>En électronique, i désigne le courant : on note <b>j</b> le nombre tel que j² = −1.</p>
 <p>En régime sinusoïdal, u(t) = U cos(ωt + φ) est remplacée par le complexe <b>U = U e<sup>jφ</sup></b> : module = amplitude, argument = phase. Dériver revient à multiplier par jω.</p>
-<pre class="cmd">loi d'Ohm : U = Z I      (ω = 2πf)
-Z_R = R      Z_L = jLω      Z_C = 1/(jCω) = −j/(Cω)
-série : Z = Z1 + Z2          parallèle : Z = Z1 Z2 / (Z1 + Z2)
-|Z| = U/I (en Ω)            arg(Z) = déphasage de la tension sur le courant</pre>
+<table><tr><th>Formule</th><th>Ce que ça veut dire</th></tr><tr><td>U = Z I</td><td>loi d'Ohm en complexe (ω = 2πf)</td></tr><tr><td>Z_R = R</td><td>impédance d'une résistance</td></tr><tr><td>Z_L = jLω</td><td>impédance d'une bobine</td></tr><tr><td>Z_C = 1/(jCω) = −j/(Cω)</td><td>impédance d'un condensateur</td></tr><tr><td>Z = Z1 + Z2</td><td>deux dipôles en série</td></tr><tr><td>Z = Z1 Z2 / (Z1 + Z2)</td><td>deux dipôles en parallèle</td></tr><tr><td>|Z| = U/I</td><td>module de Z (en Ω)</td></tr><tr><td>arg(Z)</td><td>déphasage de la tension sur le courant</td></tr></table>
 <p>Bobine : argument π/2 (tension en avance d'un quart de période). Condensateur : −π/2 (en retard).</p>
 <p><b>Exemple</b> : R = 30 Ω en série avec Lω = 40 Ω → Z = 30 + 40j, |Z| = √(900 + 1600) = <b>50 Ω</b>, déphasage arctan(40/30) ≈ 0,93 rad ≈ 53°.</p>
 <h3>Filtre RC passe-bas</h3>
-<pre class="cmd">H = Z_C / (R + Z_C) = 1 / (1 + jRCω)
-|H| = 1 / √(1 + (RCω)²)        arg H = −arctan(RCω)
-pulsation de coupure : ω_c = 1/(RC)   → H = 1/(1 + j), |H| = 1/√2 ≈ 0,71, arg = −π/4</pre>
+<table><tr><th>Formule</th><th>Ce que ça veut dire</th></tr><tr><td>H = Z_C / (R + Z_C) = 1 / (1 + jRCω)</td><td>fonction de transfert du filtre RC</td></tr><tr><td>|H| = 1 / √(1 + (RCω)²)</td><td>gain</td></tr><tr><td>arg H = −arctan(RCω)</td><td>déphasage</td></tr><tr><td>ω_c = 1/(RC)</td><td>pulsation de coupure : là, |H| = 1/√2 ≈ 0,71 et arg H = −π/4</td></tr></table>
 <p>Basses fréquences : |H| ≈ 1, le signal passe. Hautes fréquences : |H| ≈ 0, il est coupé.</p>
 <p><b>Exemple chiffré</b> : R = 10 kΩ, C = 10 nF → RC = 10<sup>−4</sup> s → ω<sub>c</sub> = 10<sup>4</sup> rad/s → f<sub>c</sub> = ω<sub>c</sub>/2π ≈ 1 592 Hz. Un son de 100 Hz passe, un sifflement de 15 kHz est affaibli.</p>
 <p><b>Gain en décibels</b> : G = 20 log<sub>10</sub>|H|. À la coupure |H| = 1/√2 → G ≈ −3 dB ; une amplitude divisée par 10 → −20 dB.</p>
