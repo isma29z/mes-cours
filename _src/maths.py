@@ -39,9 +39,15 @@ somme de vecteurs : on ajoute les affixes</pre>
 """)
 ch("Conjugué et quotient", """
 <p>Le <b>conjugué</b> de z = a + ib est <b>z̄ = a − ib</b> : on change seulement le signe de la partie imaginaire (symétrie par rapport à l'axe réel). L'opposé −z = −a − ib est le symétrique par rapport à O.</p>
-<pre class="cmd">conj(z + z') = z̄ + z̄'      conj(z z') = z̄ z̄'      conj(z/z') = z̄ / z̄'
-z z̄ = a² + b²      z + z̄ = 2 Re(z)      z − z̄ = 2i Im(z)
-z réel ⇔ z̄ = z          z imaginaire pur (ou nul) ⇔ z̄ = −z</pre>
+<p>Les propriétés du conjugué, chacune avec un exemple (z = 3 + 2i et z' = 1 − i, donc z̄ = 3 − 2i et z̄' = 1 + i) :</p>
+<table><tr><th>Propriété</th><th>Ce que ça veut dire</th><th>Exemple</th></tr>
+<tr><td>conj(z + z') = z̄ + z̄'</td><td>Additionner puis prendre le conjugué, ou l'inverse : même résultat.</td><td>z + z' = 4 + i → conjugué 4 − i. Et z̄ + z̄' = (3 − 2i) + (1 + i) = 4 − i.</td></tr>
+<tr><td>conj(z z') = z̄ z̄'</td><td>Pareil avec la multiplication (et la division).</td><td>z z' = 5 − i → conjugué 5 + i. Et z̄ z̄' = (3 − 2i)(1 + i) = 5 + i.</td></tr>
+<tr><td>z z̄ = a² + b²</td><td>Un complexe fois son conjugué donne un réel.</td><td>(3 + 2i)(3 − 2i) = 9 + 4 = 13.</td></tr>
+<tr><td>z + z̄ = 2 Re(z)</td><td>Les parties imaginaires s'annulent.</td><td>(3 + 2i) + (3 − 2i) = 6 = 2 × 3.</td></tr>
+<tr><td>z − z̄ = 2i Im(z)</td><td>Les parties réelles s'annulent.</td><td>(3 + 2i) − (3 − 2i) = 4i = 2i × 2.</td></tr>
+<tr><td>z réel ⇔ z̄ = z</td><td>Sans partie imaginaire, le conjugué ne change rien.</td><td>z = 5 → z̄ = 5.</td></tr>
+<tr><td>z imaginaire pur ⇔ z̄ = −z</td><td>Sans partie réelle, le conjugué est l'opposé.</td><td>z = 4i → z̄ = −4i = −z.</td></tr></table>
 <p class="note"><b>À retenir : z × z̄ = a² + b²</b> (toujours un nombre réel, positif). Pourquoi : (a + ib)(a − ib) = a² − (ib)² = a² − i²b² = a² + b², car i² = −1. Exemple : (3 + 2i)(3 − 2i) = 9 + 4 = 13, le i a disparu. C'est cette formule qui sert à diviser : en multipliant en bas par le conjugué, le dénominateur devient un réel.</p>
 <h3>Méthode du quotient</h3>
 <ol><li>Repérer le dénominateur et son conjugué.</li><li>Multiplier <b>en haut et en bas</b> par ce conjugué.</li><li>En bas : (a + ib)(a − ib) = a² + b², un réel.</li><li>Développer en haut et séparer partie réelle et imaginaire.</li></ol>
