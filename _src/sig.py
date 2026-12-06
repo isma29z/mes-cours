@@ -30,7 +30,7 @@ ch("Le signal sinusoïdal : amplitude, période, fréquence, pulsation", f"""
 <li><b>T</b> = <b>période</b> (en s) : la durée d'un motif complet.</li>
 <li><b>f</b> = <b>fréquence</b> (en hertz, Hz) : le nombre de motifs par seconde.</li>
 <li><b>ω</b> = <b>pulsation</b> (en rad/s).</li></ul>
-<pre class="cmd">f = 1 / T        T = 1 / f        ω = 2π f = 2π / T</pre>
+<table><tr><th>On cherche</th><th>Formule</th></tr><tr><td>La fréquence f (Hz)</td><td>f = 1 / T</td></tr><tr><td>La période T (s)</td><td>T = 1 / f</td></tr><tr><td>La pulsation ω (rad/s)</td><td>ω = 2π f = 2π / T</td></tr></table>
 {g_sin}
 <h3>Lire a et T sur un graphique</h3>
 <ol><li><b>a</b> : on lit la valeur la plus haute (ici 2 V). Attention : c'est la hauteur depuis 0, pas de crête à crête (4 V).</li>
@@ -49,8 +49,7 @@ ch("Le signal rectangulaire", f"""
 {g_rect}
 <h3>Lire un oscillogramme</h3>
 <p>Sur l'écran d'un oscilloscope, on compte des <b>divisions</b> (carreaux) puis on multiplie par le calibre :</p>
-<pre class="cmd">tension = nombre de divisions verticales × calibre (V/div)
-durée   = nombre de divisions horizontales × base de temps (ms/div)</pre>
+<table><tr><th>On mesure</th><th>Calcul</th></tr><tr><td>Une tension</td><td>nombre de divisions verticales × calibre (V/div)</td></tr><tr><td>Une durée</td><td>nombre de divisions horizontales × base de temps (ms/div)</td></tr></table>
 <p>Exemple : avec <b>1 V/div</b>, le signal monte à 2 divisions → a = 2 V. Un motif fait 4 divisions avec <b>2,5 ms/div</b> → T = 10 ms → f = 100 Hz.</p>
 """)
 ch("Signal avec une composante continue", f"""

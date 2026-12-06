@@ -31,22 +31,13 @@ ch("Conventions récepteur / générateur et loi d'Ohm", """
 <p>L'<b>ampèremètre</b> se branche <b>en série</b> (le courant doit le traverser), le <b>voltmètre en parallèle</b> (en dérivation) aux bornes du dipôle. Pour mesurer en convention récepteur, le courant entre par la borne <b>A</b> (ou mA) de l'ampèremètre et sort par <b>COM</b> ; le voltmètre a sa borne <b>V</b> du côté où arrive le courant et <b>COM</b> de l'autre côté.</p>
 """)
 ch("Puissance, énergie, charge", """
-<pre class="cmd">P = U · I = R · I² = U² / R         (P en W)
-W = P · Δt                          (W en J, Δt en s)   ou   W en Wh si Δt en h
-Q = I · Δt                          (Q en C = A·s)
-N = Q / e      avec e = 1,60×10⁻¹⁹ C  (nombre d'électrons)</pre>
+<table><tr><th>Grandeur</th><th>Formule</th><th>Unités</th></tr><tr><td>Puissance</td><td>P = U · I = R · I² = U² / R</td><td>P en W</td></tr><tr><td>Énergie</td><td>W = P · Δt</td><td>W en J si Δt en s ; en Wh si Δt en h</td></tr><tr><td>Charge</td><td>Q = I · Δt</td><td>Q en C (= A·s)</td></tr><tr><td>Nombre d'électrons</td><td>N = Q / e</td><td>e = 1,60×10⁻¹⁹ C</td></tr></table>
 <ul><li>Énergie d'une batterie : W = E × C (tension × capacité). 4,5 A·h × 4,35 V = 19,6 Wh.</li>
 <li><b>Autonomie</b> : Δt = C / I (C en mA·h et I en mA → Δt en h), ou Δt = W<sub>batterie</sub> / P.</li>
 <li>Puissances de plusieurs appareils qui fonctionnent ensemble : elles <b>s'additionnent</b>. Énergie sur une journée : Σ P<sub>i</sub> × durée<sub>i</sub>.</li>
 <li><b>Rendement / part utile</b> : si seulement 57 % de la puissance va aux interfaces réseau, la puissance totale vaut P<sub>réseau</sub> / 0,57.</li>
 <li>Coût : énergie (en MWh ou kWh) × tarif (€/MWh).</li></ul>
-<pre class="cmd">I = P / E   et   R = E / I = E² / P      ex. 1,370 W / 4,35 V = 315 mA ; R = 13,8 Ω
-Énergie d'une pile : W = U × C          ex. 1,5 V × 64 800 A·s = 9,72×10⁴ J
-Piles en série : tensions et énergies s'additionnent (2 piles → 1,94×10⁵ J)
-Énergie par jour : W_jour = Σ P_i × t_i      ex. 2,5×4 + 1,2×2 + 0,8×5 + 0,5×1 = 16,9 Wh
-Puissance moyenne : P_moy = W_jour / 24 h    → durée = W_batterie / P_moy
-Nombre de jours = W_disponible / W_jour      (2 ans = 730 jours)
-Coût total = W_un × nombre × jours × tarif   ex. 19,6 Wh × 1 500 × 150 j = 4,40 MWh × 370 €/MWh</pre>
+<table><tr><th>On cherche</th><th>Formule</th><th>Exemple</th></tr><tr><td>Courant et résistance</td><td>I = P / E et R = E / I = E² / P</td><td>1,370 W / 4,35 V = 315 mA ; R = 13,8 Ω</td></tr><tr><td>Énergie d'une pile</td><td>W = U × C</td><td>1,5 V × 64 800 A·s = 9,72×10⁴ J</td></tr><tr><td>Piles en série</td><td>tensions et énergies s'additionnent</td><td>2 piles → 1,94×10⁵ J</td></tr><tr><td>Énergie par jour</td><td>W_jour = Σ P_i × t_i</td><td>2,5×4 + 1,2×2 + 0,8×5 + 0,5×1 = 16,9 Wh</td></tr><tr><td>Puissance moyenne</td><td>P_moy = W_jour / 24 h</td><td>puis durée = W_batterie / P_moy</td></tr><tr><td>Nombre de jours</td><td>W_disponible / W_jour</td><td>2 ans = 730 jours</td></tr><tr><td>Coût total</td><td>W_un × nombre × jours × tarif</td><td>19,6 Wh × 1 500 × 150 j = 4,40 MWh × 370 €/MWh</td></tr></table>
 <p><b>Heures décimales → h min</b> : 13,82 h = 13 h + 0,82 × 60 = 13 h 49 min.</p>
 <p><b>Tableau d'énergie par mode</b> (flamme d'avion) : pour chaque ligne P = U·I puis W = P·Δt (Δt en s) ; l'énergie sur 10 min est la somme des lignes, puis × le nombre de messages par jour.</p>
 <p class="note">Erreur classique : oublier de convertir les mA·h en A·s avant de calculer un nombre d'électrons, ou les minutes en secondes avant W = P·Δt.</p>
@@ -55,9 +46,7 @@ ch("Associations de résistances", """
 <p><b>En série</b> (même courant, un seul chemin) : les résistances s'additionnent.</p>
 <pre class="cmd">R_eq = R1 + R2 + … + Rn</pre>
 <p><b>En parallèle</b> (mêmes deux nœuds, même tension) : les conductances s'additionnent.</p>
-<pre class="cmd">1/R_eq = 1/R1 + 1/R2 + … + 1/Rn
-deux résistances : R_eq = R1·R2 / (R1 + R2)      (produit sur somme)
-n résistances identiques R : R_eq = R / n</pre>
+<table><tr><th>Cas</th><th>Formule</th></tr><tr><td>Cas général</td><td>1/R_eq = 1/R1 + 1/R2 + … + 1/Rn</td></tr><tr><td>Deux résistances</td><td>R_eq = R1·R2 / (R1 + R2) (produit sur somme)</td></tr><tr><td>n résistances identiques R</td><td>R_eq = R / n</td></tr></table>
 <pre class="cmd">R + (R ∥ R) = R + R/2 = 3R/2
 trois en parallèle R2, R1, R1 : R_eq = R1·R2 / (R1 + 2R2)</pre>
 <p>« ER uniquement » = donner seulement l'<b>expression littérale</b> (avec des lettres).</p>
@@ -73,7 +62,7 @@ ch("Lois de Kirchhoff, diviseurs", """
 <p>On prend la résistance aux bornes de laquelle on veut la tension au <b>numérateur</b>. Capteur de gaz : V<sub>RL</sub> = V<sub>C</sub>·R<sub>L</sub>/(R<sub>S</sub>+R<sub>L</sub>) = V<sub>C</sub>/(1 + R<sub>S</sub>/R<sub>L</sub>) (on divise haut et bas par R<sub>L</sub>). Photorésistance : v<sub>e</sub> = V<sub>CC</sub>·R<sub>1</sub>/(R<sub>1</sub>+R<sub>LDR</sub>).</p>
 <p>Pour isoler R<sub>1</sub> : v<sub>e</sub>R<sub>1</sub> + v<sub>e</sub>R<sub>LDR</sub> = V<sub>CC</sub>R<sub>1</sub> → <b>R<sub>1</sub> = v<sub>e</sub>·R<sub>LDR</sub>/(V<sub>CC</sub> − v<sub>e</sub>)</b>.</p>
 <h3>Diviseur de courant</h3>
-<pre class="cmd">I1 = I · R2 / (R1 + R2)        I2 = I · R1 / (R1 + R2)</pre>
+<table><tr><th>Courant</th><th>Formule</th></tr><tr><td>Dans R1</td><td>I1 = I · R2 / (R1 + R2)</td></tr><tr><td>Dans R2</td><td>I2 = I · R1 / (R1 + R2)</td></tr></table>
 <p>Le courant se partage <b>inversement</b> aux résistances : le plus gros courant passe dans la plus petite résistance (attention, c'est l'<b>autre</b> résistance au numérateur).</p>
 <h3>Méthode : courant débité par le générateur</h3>
 <ol><li>Repérer les groupes série et parallèle, en partant du plus éloigné de la source.</li><li>Remplacer chaque groupe par sa résistance équivalente.</li><li>Obtenir R<sub>e</sub> totale vue par la source.</li><li>I<sub>G</sub> = E / R<sub>e</sub>.</li><li>Revenir en arrière avec les diviseurs ou Kirchhoff.</li></ol>
