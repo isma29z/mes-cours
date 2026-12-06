@@ -24,3 +24,9 @@ Ne jamais modifier `index.html` à la main : modifier les sources dans `_src/`, 
 - Ton : français simple, pour un étudiant de BTS CIEL 1. Contenus fidèles aux documents des profs, reformulés.
 - Jamais de contenu repris tel quel d'un autre site ; jamais de données personnelles dans le dépôt (il est public).
 - Toujours `sh _src/build.sh`, puis vérifier qu'il n'y a pas d'erreur, avant de commiter.
+
+## Ce que les profs mettent sur Pronote
+- `pronote-cours.json` : le cahier de textes (séances des 60 derniers jours et 14 prochains) : matière, date, prof,
+  contenus (titre, texte, catégorie) et pièces jointes.
+- `pronote-docs/` : les pièces jointes téléchargées (cours, TD, sujets…), référencées par `fichier` dans pronote-cours.json
+  et dans `pronote.json` → devoirs[].fichiers. Les lire pour compléter les chapitres du site.

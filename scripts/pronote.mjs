@@ -51,6 +51,38 @@ const cours = tt.classes.filter((c) => c.is === "lesson").map((c) => ({ matiere:
   prof: (c.teacherNames || []).join(", "), salle: (c.classrooms || []).join(", "), groupe: (c.groupNames || []).join(", "), annule: !!c.canceled, statut: c.status || "", controle: !!c.test, couleur: c.backgroundColor || "" }))
   .sort((x, y) => x.debut.localeCompare(y.debut));
 
+// Cahier de textes : contenu des séances (ce que le prof a fait et mis en ligne) + pièces jointes.
+const DOCS = "pronote-docs";
+const safe = (n) => String(n || "fichier").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w.-]+/g, "_").slice(0, 80);
+async function grab(f) { // télécharge une pièce jointe une seule fois (max 20 Mo)
+  if (!f || f.kind !== 1 || !f.url) return f && f.url ? { nom: f.name, lien: f.url } : null;
+  const file = `${DOCS}/${safe(f.id)}-${safe(f.name)}`;
+  try {
+    if (!fs.existsSync(file)) {
+      const r = await fetch(f.url, { headers: { "User-Agent": "Mozilla/5.0" } });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const b = Buffer.from(await r.arrayBuffer());
+      if (b.length > 20e6) return { nom: f.name, trop_gros: true };
+      fs.mkdirSync(DOCS, { recursive: true }); fs.writeFileSync(file, b);
+    }
+    return { nom: f.name, fichier: file };
+  } catch (e) { return { nom: f.name, erreur: String(e.message || e) }; }
+}
+let seances = [];
+try {
+  const res = await pronote.resourcesFromIntervals(session, new Date(now.getTime() - 60 * day), new Date(now.getTime() + 14 * day));
+  for (const r of res) {
+    const contenus = [];
+    for (const c of r.contents || []) contenus.push({ titre: c.title || "", texte: text(c.description), categorie: c.categoryText || "", fichiers: (await Promise.all((c.files || []).map(grab))).filter(Boolean) });
+    seances.push({ id: r.id, matiere: r.subject?.name || "", debut: r.startDate.toISOString(), profs: (r.teachers || []).join(", "), contenus });
+  }
+  seances.sort((x, y) => x.debut.localeCompare(y.debut));
+} catch (e) { console.log("Cahier de textes indisponible : " + (e.message || e)); }
+for (const d of devoirs) { const a = hw.find((x) => x.id === d.id); d.fichiers = (await Promise.all((a?.attachments || []).map(grab))).filter(Boolean); }
+const oldS = fs.existsSync("pronote-cours.json") ? fs.readFileSync("pronote-cours.json", "utf8") : "";
+const newS = JSON.stringify({ seances });
+if (oldS !== newS && seances.length) { fs.writeFileSync("pronote-cours.json", newS); console.log(`pronote-cours.json : ${seances.length} séances.`); }
+
 const data = { devoirs, cours };
 const old = fs.existsSync("pronote.json") ? JSON.parse(fs.readFileSync("pronote.json", "utf8")) : null;
 if (old && JSON.stringify({ devoirs: old.devoirs, cours: old.cours }) === JSON.stringify(data)) { console.log("Rien de nouveau sur Pronote."); }
