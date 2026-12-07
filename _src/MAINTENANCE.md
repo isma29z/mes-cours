@@ -6,7 +6,7 @@ Ne jamais modifier `index.html` à la main : modifier les sources dans `_src/`, 
 ## Où est quoi
 - `_src/app_head.js` : interface, liste des matières par défaut (SITE.subjects), DEFAULTS (contenu par matière).
 - `_src/pronote_part.js` : appli Pronote, « À réviser » (rvList, rvChapters), onglet Documents.
-- Contenu : `data_*.js`. Physique ch. 3 = `sig.py` → `data_sig.js` ; maths complexes = `maths.py` → `data_maths.js`
+- Contenu : `data_*.js`. Révision Salamat = `rev.py` → `data_rev.js`. Physique ch. 3 = `sig.py` → `data_sig.js` ; maths complexes = `maths.py` → `data_maths.js`
   (lancer `python3 sig.py` ou `python3 maths.py` depuis `_src/`). C++, maths ch. 1, oscilloscope/filtres RC = `data_ami.js`.
 - Format d'un chapitre : `{t: titre, h: HTML, a: "nom du chapitre/axe"}`. QCM : `{c, q, o:[bonne réponse d'abord, …], e}`.
   Exercice : `{c, t, q, a}`. Formules : `\(...\)` (KaTeX). Graphiques : `svgplot.py` (images dans `img/plots/`).
