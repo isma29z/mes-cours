@@ -24,5 +24,5 @@ Variance : 37.7691
 Écart-type : 6.14566 °C</pre>
 <p>Vérification : somme = 155,5 donc moyenne = 155,5 / 12 ≈ 12,96 °C, et √37,77 ≈ 6,15 °C.</p>
 """}]
-open('data_neou.js','w').write('/* C++ — corrections des TP de B. Neou */\n(function(L,X){let i=-1;L.forEach((c,k)=>{if(c.a==='TP de B. Neou')i=k;});L.splice(i<0?L.length:i+1,0,...X);})(AMI.prog.cours,'+json.dumps(C,ensure_ascii=False)+');\nAMI.prog.docs.push({t:"TP7 — Tableau de températures : statistiques",a:"TP de B. Neou",d:[{n:"Compte rendu (.odt)",u:"docs/neou/CR_TP7_Neou.odt",o:"",k:""},{n:"Compte rendu (.pdf)",u:"docs/neou/CR_TP7_Neou.pdf",o:"",k:""},{n:"Code source (.cpp)",u:"docs/neou/07-Temperatures_statistique.cpp",o:"",k:""}]});\n')
+open('data_neou.js','w').write('/* C++ — corrections des TP de B. Neou */\n(function(L,X){let i=-1;L.forEach((c,k)=>{if(c.a==="TP de B. Neou")i=k;});L.splice(i<0?L.length:i+1,0,...X);})(AMI.prog.cours,'+json.dumps(C,ensure_ascii=False)+');\nAMI.prog.docs.push({t:"TP7 — Tableau de températures : statistiques",a:"TP de B. Neou",d:[{n:"Compte rendu (.odt)",u:"docs/neou/CR_TP7_Neou.odt",o:"",k:""},{n:"Compte rendu (.pdf)",u:"docs/neou/CR_TP7_Neou.pdf",o:"",k:""},{n:"Code source (.cpp)",u:"docs/neou/07-Temperatures_statistique.cpp",o:"",k:""}]});\n')
 print('ok')
