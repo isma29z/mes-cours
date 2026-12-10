@@ -2855,11 +2855,15 @@ const DEF_SITE={titre:'Mes cours',lead:'Toutes mes matières au même endroit : 
  {id:'physique',n:'Physique-chimie',r:'Régime continu, signaux alternatifs',p:'',i:'phys',c:'ocre',g:'gen'}]};
 const SECS=[['cours','Cours'],['memo','Mémo'],['qcm','QCM'],['exos','Exercices'],['tp','Comptes rendus TP'],['pieges','Questions pièges'],['ds','DS'],['term','Terminal'],['sandbox','Bac à sable'],['vm','Vraie VM Linux'],['docs','Documents']];
 const EMPTY={agenda:[],docs:[],cours:[],memo:[],qcm:[],exos:[],tp:[],pieges:[],ds:{real:'',blanc:[]}};
+// Les TP rangés comme chapitres (axe « TP … ») passent dans l'onglet Comptes rendus TP
+function splitTP(list){const cours=[],tp=[];list.forEach((c,i)=>{if(/^(TP\b|.*— TP$)/.test(c.a||'')){const prof=((c.a||'').match(/([A-Z]\. [A-Z][a-zé]+)/)||[])[1]||'';
+  tp.push({id:'x'+i+'-'+(c.t.match(/TP\s*\d+/)||['tp'])[0].replace(/\s/g,''),t:c.t,h:c.h,nav:(prof?prof.split(' ')[1]+' ':'')+((c.t.match(/TP\s*\d+/)||[c.t.slice(0,12)])[0])});}else cours.push(c);});return {cours,tp};}
+const PROG_S=splitTP(AMI.prog.cours),PHYS_S=splitTP(AMI.physique.cours);
 const DEFAULTS={reseaux:{cours:DEF_COURS,memo:MEMO,qcm:QCM_BANK,exos:EXOS,tp:TPS,pieges:PIEGES,ds:{real:DS_LEROY,blanc:DSBLANC},docs:AMI.reseaux.docs},
  web:{cours:WEB_COURS,memo:WEB_MEMO,qcm:WEB_QCM,exos:WEB_EXOS,tp:WEB_TPS,pieges:WEB_PIEGES,ds:{real:'',blanc:WEB_DS},docs:AMI.web.docs},
- prog:{cours:AMI.prog.cours,qcm:AMI.prog.qcm,exos:AMI.prog.exos,docs:AMI.prog.docs},
+ prog:{cours:PROG_S.cours,tp:PROG_S.tp,qcm:AMI.prog.qcm,exos:AMI.prog.exos,docs:AMI.prog.docs},
  maths:{cours:AMI.maths.cours.concat(MATHS_COURS),memo:MATHS_MEMO,qcm:AMI.maths.qcm.concat(MATHS_QCM),exos:AMI.maths.exos.concat(MATHS_EXOS),pieges:MATHS_PIEGES,docs:AMI.maths.docs},
- physique:{cours:AMI.physique.cours.concat(PHYS_COURS),memo:PHYS_MEMO,qcm:AMI.physique.qcm.concat(PHYS_QCM),exos:AMI.physique.exos.concat(PHYS_EXOS),pieges:PHYS_PIEGES,ds:{real:'',blanc:PHYS_DS},docs:AMI.physique.docs}};
+ physique:{cours:PHYS_S.cours.concat(PHYS_COURS),tp:PHYS_S.tp,memo:PHYS_MEMO,qcm:AMI.physique.qcm.concat(PHYS_QCM),exos:AMI.physique.exos.concat(PHYS_EXOS),pieges:PHYS_PIEGES,ds:{real:'',blanc:PHYS_DS},docs:AMI.physique.docs}};
 function defOf(id,sec){const d=DEFAULTS[id]&&DEFAULTS[id][sec];return clone(d!==undefined?d:EMPTY[sec]);}
 
 /* ====================== ÉTAT ====================== */
@@ -3138,8 +3142,8 @@ VIEW.tp=(m,sec)=>{
   const lsc=l=>{const m3=l.match(/^([-dl])([-rwxsStT]{9})(\S*\s+\d+\s+\S+\s+\S+\s+\d+\s+.+?\d{1,2}:?\d{2}\s)(.+)$/);if(!m3)return esc(l);const cls=m3[1]==='d'?'xd':/x/.test(m3[2])?'xx':'';return esc(m3[1]+m3[2]+m3[3])+(cls?`<span class="${cls}">${esc(m3[4])}</span>`:esc(m3[4]));};
   const out=(o.o||'').replace(/etudiant@deb13/g,'user@debian13-lycee').replace(/\/home\/etudiant/g,'/home/user').split('\n').map(lsc).join('\n');
   return `<div class="xw crterm"><div class="xt"><span class="xi"></span><span class="xtt">Terminal - ${esc(m2[1])}: ${esc(m2[2])}</span><span class="xb"><i>⌃</i><i>–</i><i>▢</i><i>✕</i></span></div><div class="xm"><span>Fichier</span><span>Édition</span><span>Affichage</span><span>Terminal</span><span>Onglets</span><span>Aide</span></div><pre>${esc(o.c).split('\n').map((l,i)=>(i?'&gt; ':ps+' ')+l).join('\n')}${out?'\n'+out:''}\n${ps} </pre></div>`;};
- sec.innerHTML=`<div class="tpnav">${tps.map(t=>`<button data-tp="${esc(t.id)}" class="${t.id===tpCur?'on':''}">${esc((t.t||'').split(' — ')[0])}</button>`).join('')}<button data-tp="all" class="${tpCur==='all'?'on':''}">Tous</button></div>
- ${tps.filter(t=>tpCur==='all'||t.id===tpCur).map(t=>{const sh=(window.TP_SHOTS||{})[t.id]||[];return `<article class="cr">
+ sec.innerHTML=`<div class="tpnav">${tps.map(t=>`<button data-tp="${esc(t.id)}" class="${t.id===tpCur?'on':''}">${esc(t.nav||(t.t||'').split(' — ')[0])}</button>`).join('')}<button data-tp="all" class="${tpCur==='all'?'on':''}">Tous</button></div>
+ ${tps.filter(t=>tpCur==='all'||t.id===tpCur).map(t=>{if(t.h)return `<article class="cr"><header class="crhead"><p class="crkick">${esc(t.nav&&/ /.test(t.nav)?'TP de M. '+t.nav.split(' ')[0]:'Travaux pratiques')} · ${esc(m.n)}</p><h2>${esc(t.t)}</h2></header><div class="crbody">${clean(t.h)}</div></article>`;const sh=(window.TP_SHOTS||{})[t.id]||[];return `<article class="cr">
   <header class="crhead"><p class="crkick">Compte rendu · ${esc(m.n)}</p><h2>${esc(t.t)}</h2>${t.d?`<p class="crobj"><b>Objectif :</b> ${esc(t.d)}</p>`:''}<p class="crmeta">${(t.items||[]).length} questions · toutes peuvent tomber au contrôle</p><a class="btn ghost crdl" href="cr/CR_${esc(String(t.id).toUpperCase())}.odt" download>⬇ Télécharger le compte rendu (.odt)</a></header>
   ${sh.length?`<div class="crgal">${sh.map(([n,c])=>shot(n,c)).join('')}</div>`:''}
   ${(t.items||[]).map(([q,a,r],k)=>{const o=(window.TP_OUT||{})[t.id+':'+k];const qs=(window.TP_QSHOT||{})[t.id+':'+k];const cap=qs&&(sh.find(x=>x[0]===qs)||[])[1];
