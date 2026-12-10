@@ -3368,6 +3368,8 @@ function rvList(){
   ...agenda.map(a=>({src:'moi',type:a.type||'Devoir',matiere:a.matiere||'',titre:a.titre||'',texte:a.texte||'',date:a.date}))]
   .filter(x=>x.date>=tk&&x.date<=lim&&(/contr[ôo]le|oral|ds/i.test(x.type)||RV_TEST.test(x.titre+' '+x.texte)));
  items.forEach(x=>{x.sid=rvSubject(x);x.ch=x.sid?rvChapters(x.sid,x):[];});
+ // même contrôle noté dans le cahier de texte avec ses bulles : le devoir Pronote reprend ces bulles
+ items.forEach(x=>{if(x.src!=='Pronote'||!x.sid)return;const y=items.find(z=>z.src==='moi'&&z.sid===x.sid&&z.date===x.date&&/\bbulles?\b/i.test(z.texte)&&z.ch.length);if(y)x.ch=y.ch;});
  return items.sort((a,b)=>a.date.localeCompare(b.date));
 }
 function rvWhen(k){const d=new Date(k+'T00:00');const t=new Date();t.setHours(0,0,0,0);const n=Math.round((d-t)/864e5);return (n===0?"Aujourd'hui":n===1?'Demain':cap(JOURS[d.getDay()])+' '+d.getDate()+' '+MOIS[d.getMonth()]);}
