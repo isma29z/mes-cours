@@ -78,6 +78,34 @@ v₂(t) = 2 sin(2π × 100 × t − π/6)</pre>
 <p>Toute la courbe de v<sub>1</sub> (2 V, 100 Hz) est résumée par ce bâton. La phase n'apparaît pas sur ce spectre.</p>
 <p><b>Méthode</b> : si on te donne ω, calcule d'abord f = ω / 2π. Exemple : u(t) = 4 sin(1000πt) → ω = 1000π → f = 500 Hz → un bâton à 500 Hz de hauteur 4 V.</p>
 """)
+g_moy=plot([(lambda t:(5.6 if (t%0.4)<0.3 else -1.4),'#5c8cff'),(lambda t:3.85,'#6fd38a')],0,0.8,-2,6.5,xt=[0.1,0.2,0.3,0.4,0.5,0.6,0.7],yt=[-1,2,4,6],xl='t (ms)',labels=['u(t) : 5,6 V pendant 300 µs, −1,4 V pendant 100 µs','valeur moyenne ⟨u⟩ ≈ 3,9 V'],dash=[0,1])
+ch("Valeur moyenne, mesure d'une période et phase à l'origine (TD)", f"""
+<h3>La valeur moyenne ⟨u⟩</h3>
+<p>C'est la valeur « en moyenne » sur une période. Elle se lit avec un <b>voltmètre en mode DC</b> (⎓), branché en dérivation. Si ⟨u⟩ ≠ 0, le signal a une <b>composante continue</b> égale à ⟨u⟩.</p>
+<pre class="cmd">⟨u⟩ = (aire sous la courbe sur une période) / T
+créneau : ⟨u⟩ = (U1 × t1 + U2 × t2) / T        (les aires sous l'axe comptent en négatif)
+sinus ou triangle symétrique : ⟨u⟩ = (max + min) / 2</pre>
+{g_moy}
+<p><b>Méthode</b> : 1) lire la période T ; 2) découper une période en morceaux où u est constant (ou en triangles) ; 3) aire de chaque morceau = valeur × durée ; 4) additionner (avec les signes) et diviser par T.</p>
+<p>Exemple du TD : 5,6 V pendant 300 µs puis −1,4 V pendant 100 µs (T = 400 µs) → ⟨u⟩ = (5,6×300 − 1,4×100)/400 ≈ <b>3,9 V</b>.</p>
+<p><b>Composantes</b> : u(t) = ⟨u⟩ + u<sub>alt</sub>(t). La composante continue est la droite horizontale à ⟨u⟩ ; la composante alternative est la même courbe descendue de ⟨u⟩ (centrée sur 0, sa moyenne est nulle).</p>
+<p><b>Tension crête à crête</b> U<sub>cc</sub> = max − min (attention : l'amplitude, elle, vaut U<sub>cc</sub>/2 pour un signal symétrique).</p>
+<p><b>Micro qui « dérive »</b> : sa tension de sortie a une valeur moyenne non nulle (la courbe n'est pas centrée sur 0).</p>
+<h3>Mesurer une période avec son incertitude</h3>
+<p>Pour être précis, on mesure la durée Δt de <b>N motifs</b>, puis on divise :</p>
+<pre class="cmd">T = Δt / N          u(T) = u(Δt) / N
+incertitude d'une lecture au réticule (demi-étendue a) : u(Δt) = a / √3
+résultat : T = (valeur) ± u(T), avec l'unité</pre>
+<p>Plus on prend de motifs, plus l'incertitude sur T est petite. Pour dire si un diapason émet un La3 (440 Hz, T<sub>réf</sub> = 1/440 ≈ 2,27 ms), on vérifie que T<sub>réf</sub> est dans l'intervalle [T − u(T) ; T + u(T)].</p>
+<p><b>Son pur</b> : signal périodique dont le motif est une sinusoïde (un seul bâton sur le spectre).</p>
+<h3>Écrire l'expression d'un signal : phase à l'origine</h3>
+<pre class="cmd">u(t) = V₀ + a sin(ωt + φ)
+V₀ = (max + min)/2     a = (max − min)/2     ω = 2π/T     φ = phase à l'origine</pre>
+<ul><li>À t = 0 le signal vaut V₀ et <b>monte</b> : φ = 0.</li><li>À t = 0 il est au <b>maximum</b> : φ = +π/2 (c'est un cosinus).</li>
+<li>À t = 0 il vaut V₀ et <b>descend</b> : φ = π.</li><li>À t = 0 il est au <b>minimum</b> : φ = −π/2.</li></ul>
+<p><b>Par rapport à une référence</b> : on mesure le décalage Δt entre les deux courbes, puis φ = (Δt / T) × 2π. Si le signal arrive <b>avant</b> la référence (décalé vers la gauche), il est <b>en avance</b> : φ &gt; 0.</p>
+<p>Exemples du TD : un signal qui oscille entre 1,4 V et 1,8 V avec T = 20 ms et un maximum à t = 0 s'écrit v(t) = 1,6 + 0,2 sin(100πt + π/2). Un signal de 3 V, T = 200 µs, en avance d'un quart de période sur la référence 3 sin(10⁴πt) s'écrit u(t) = 3 sin(10⁴πt + π/2).</p>
+""")
 ch("Synthèse : ce qu'il faut retenir", f"""
 <ol><li>La représentation <b>fréquentielle</b> est beaucoup plus simple : <b>un bâton par sinus</b> au lieu d'une courbe.</li>
 <li><b>Tout signal périodique est la somme de différents sinus</b>, chacun avec une amplitude et une fréquence bien définies.</li>
@@ -109,6 +137,10 @@ q("Le terme φ dans a sin(ωt + φ) :",["décale la courbe dans le temps","chang
 q("v(t) = 3 sin(2π × 50 t) en fréquentiel :",["un bâton à 50 Hz de hauteur 3 V","un bâton à 3 Hz de hauteur 50 V","un bâton à 100π Hz","deux bâtons"],"")
 q("u(t) = 4 sin(1000πt) : le bâton est à",["500 Hz","1000 Hz","1000π Hz","4 Hz"],"f = 1000π/2π.")
 q("Tout signal périodique est :",["une somme de sinus","toujours un seul sinus","un signal continu","non périodique en fréquentiel"],"Décomposition unique.")
+q("Un voltmètre en mode DC affiche :",["la valeur moyenne","la valeur maximale","la fréquence","la tension crête à crête"],"")
+q("Créneau : 4 V pendant 3 ms puis 0 V pendant 1 ms. ⟨u⟩ =",["3 V","2 V","4 V","1 V"],"(4×3 + 0×1)/4.")
+q("Pour réduire l'incertitude sur T, on mesure :",["plusieurs motifs N et on divise par N","un seul motif","la tension crête à crête","la valeur moyenne"],"u(T) = u(Δt)/N.")
+q("À t = 0 le signal est à son maximum. Sa phase à l'origine (forme a sin(ωt+φ)) :",["π/2","0","π","−π/2"],"")
 q("Un signal rectangulaire de période 10 ms a pour fréquence :",["100 Hz","10 Hz","50 Hz","1 kHz"],"Mêmes formules que le sinus.")
 
 E=[]
@@ -125,6 +157,20 @@ ex("Spectres","Dessiner le spectre de v(t) = 3 sin(2π × 50 t) + sin(2π × 150
 "Deux bâtons : un à <b>50 Hz de hauteur 3 V</b>, un à <b>150 Hz de hauteur 1 V</b>.")
 ex("Déphasage","v<sub>2</sub>(t) = 2 sin(2π × 100 t − π/2). De combien de temps v<sub>2</sub> est-elle décalée par rapport à v<sub>1</sub>(t) = 2 sin(2π × 100 t) ?",
 "π/2 est le quart de 2π : décalage de <b>T/4 = 2,5 ms</b> (en retard, vers la droite).")
+
+def td(t,qq,a): E.append({"c":"TD chapitre 3","t":t,"q":qq,"a":a})
+td("Ex 0 — Le diapason (La3, 440 Hz)","Un diapason doit émettre un La3 (f<sub>réf</sub> = 440 Hz). 1) T<sub>réf</sub> ? 2) Le son enregistré est-il pur ? 3) Le micro dérive-t-il ? 4) Combien de motifs N entre A et B ? 5) Avec une demi-étendue a = 0,037 ms sur Δt, donner u(T). 6) Est-ce un La3 ?",
+"1) T<sub>réf</sub> = 1/440 ≈ <b>2,27 ms</b>. 2) <b>Oui</b> : périodique et sinusoïdal. 3) <b>Non</b> : la courbe est centrée sur 0, ⟨u⟩ = 0. 4) <b>N = 8</b> motifs. 5) u(Δt) = 0,037/√3 ≈ 0,021 ms → u(T) = 0,021/8 ≈ <b>0,003 ms</b> ; T = Δt/8 (Δt lu sur le graphe), résultat T = (Δt/8) ± 0,003 ms. 6) On vérifie que 2,27 ms est dans [T − u(T) ; T + u(T)] (ou que f = 1/T ≈ 440 Hz).")
+td("Ex 1 — Ventilation d'un processeur","Oscilloscope : 2,0 V/div et 4,00 ms/div. Signal créneau : un motif fait environ 2,8 divisions, le niveau haut est 5 divisions au-dessus de la masse et le niveau bas sur la masse. f, ω, U<sub>cc</sub>, ⟨u⟩ ?",
+"T = 2,8 × 4,00 = 11,2 ms → f ≈ <b>89 Hz</b> ; ω = 2πf ≈ <b>5,6×10² rad/s</b> ; U<sub>cc</sub> = 5 × 2,0 = <b>10 V</b> ; à 10 V la moitié du temps, 0 V l'autre moitié → ⟨u⟩ = <b>5 V</b>. (Recompter les divisions sur la feuille.)")
+td("Ex 2 — Signal triangle et créneau","u<sub>1</sub> : triangle entre −1,5 V et 5,5 V. u<sub>2</sub> : 5,6 V pendant 300 µs puis −1,4 V pendant 100 µs. 1) ⟨u<sub>1</sub>⟩ ? 2) Quel appareil mesure une valeur moyenne ? 3) Composantes de u<sub>1</sub> ? 4) ⟨u<sub>2</sub>⟩ ?",
+"1) ⟨u<sub>1</sub>⟩ = (5,5 − 1,5)/2 = <b>2 V</b>. 2) <b>Voltmètre en mode DC</b>, en dérivation, calibre adapté. 3) Continue : droite à 2 V ; alternative : triangle de −3,5 V à +3,5 V centré sur 0. 4) T = 400 µs : ⟨u<sub>2</sub>⟩ = (5,6×300 − 1,4×100)/400 ≈ <b>3,9 V</b>.")
+td("Ex 3 — Valeur moyenne (autocorrection)","Sur une période de 2 ms : +3 V pendant 0,4 ms, −1 V pendant 0,6 ms, +1 V pendant 0,4 ms, −3 V pendant 0,6 ms. ⟨u⟩ ?",
+"Aires : +1,2 − 0,6 + 0,4 − 1,8 = −0,8 V·ms → ⟨u⟩ = −0,8/2 = <b>−0,4 V</b>.")
+td("Ex 4 — Luminosité d'un smartphone","v<sub>e</sub> oscille entre 1,4 V et 1,8 V, période 20 ms, maximum à t = 0. Expression de v<sub>e</sub>(t) ?",
+"V<sub>0</sub> = <b>1,6 V</b>, a = <b>0,2 V</b>, f = <b>50 Hz</b> (ω = 100π), maximum à t = 0 → φ = π/2 : <b>v<sub>e</sub>(t) = 1,6 + 0,2 sin(100πt + π/2)</b>.")
+td("Ex 5 — Phase à l'origine","Référence : 3 sin(ωt), T = 200 µs. Le signal u a la même amplitude et la même période mais il est au maximum à t = 0. Expression de u(t) ?",
+"f = 5 kHz, ω = 10⁴π rad/s. u est en avance de T/4 = 50 µs → φ = (50/200) × 2π = <b>π/2</b> : <b>u(t) = 3 sin(10⁴πt + π/2)</b>.")
 
 P=[]
 def p(a,b): P.append({"q":a,"a":b})
