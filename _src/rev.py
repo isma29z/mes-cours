@@ -107,6 +107,29 @@ C.append({"a":A,"t":"Corrigé du TD Électricité générale et de l'évaluation
 <p class="note">La 3ᵉ page du TD (Pt100 et thermistance CTN) était floue sur la photo : elle n'est pas encore corrigée ici.</p>
 """})
 
+M=[["Formulaire — contrôle Salamat",[
+["U = R × I","loi d'Ohm : U en volts (V), R en ohms (Ω), I en ampères (A)","12 Ω × 2 A = 24 V"],
+["Σ I arrivent = Σ I partent","loi des nœuds : à un point où se rejoignent 3 fils ou plus","IR1 = IR2 + IR3"],
+["Σ U = 0 sur un tour","loi des mailles : on fait le tour d'une boucle ; si elle passe par le générateur, E y est","E = UR1 + UR3 + UR4"],
+["Req = R1 + R2","résistances en série (même courant)","10 k + 14,5 k = 24,5 kΩ"],
+["Req = R1×R2 / (R1+R2)","deux résistances en parallèle (même tension)","12×12/24 = 6 Ω"],
+["U2 = E × R2 / (R1+R2)","diviseur de tension (sans charge)","15 × 100/120 = 12,5 V"],
+["U = nb de carreaux × calibre","tension lue à l'oscilloscope ; calibre en V/div (ex. 500 mV/div)","2 div × 0,5 V = 1 V"],
+["t = nb de carreaux × base de temps","durée lue à l'oscilloscope ; base de temps « M » en s/div","4 div × 5 ms = 20 ms"],
+["Vpp = 2 × amplitude","crête à crête : du bas au haut de la courbe ; amplitude = du centre au sommet","amplitude 1 V → Vpp 2 V"],
+["f = 1 / T","fréquence f en hertz (Hz), période T en secondes (s)","T = 20 ms → f = 50 Hz"],
+["ω = 2π f","pulsation en rad/s","f = 50 Hz → ω ≈ 314 rad/s"],
+["Ueff = Umax / √2","valeur efficace d'un sinus (ce qu'affiche le voltmètre en AC)","10 V → 7,07 V"],
+["φ = Δt / T × 360","déphasage en degrés ; Δt = décalage entre deux points identiques ; à droite = en retard","5 ms / 20 ms × 360 = 90°"],
+["φ = Δt / T × 2π","déphasage en radians","T/4 → π/2"],
+["τ = R × C","constante de temps du circuit RC (s) ; 63 % de charge au bout de τ","1 kΩ × 1 µF = 1 ms"],
+["fc = 1 / (2π R C)","fréquence de coupure du filtre RC","1 kΩ, 100 nF → 1,6 kHz"],
+["G = 20 log(Us / Ue)","gain en décibels (dB), utilisé dans le diagramme de Bode ; à fc : −3 dB","Us = Ue/√2 → −3 dB"],
+["RT = R0 [1 + α (θ − θ0)]","Pt100 : résistance qui augmente avec la température ; R0 = 100 Ω à 0 °C","30 °C → 111,55 Ω"],
+["Vmes = Imes (2r + RT)","mesure 2 fils : la résistance r des fils fausse la mesure","r = 2 Ω → erreur ≈ 10 °C"],
+["VRT = Vmes − 2 V2","mesure 3 fils : on retire la chute dans les fils (V2 = r × Imes)",""],
+["µ = 10⁻⁶ · m = 10⁻³ · k = 10³ · M = 10⁶","préfixes ; km/h → m/s : diviser par 3,6","126,3 km/h = 35,08 m/s"]]]]
+
 Q=[]
 def q(t,o,e,c="Révision Salamat"): Q.append({"c":c,"q":t,"o":o,"e":e})
 q("À un nœud arrivent I1 = 5 mA ; partent I2 = 2 mA et I3. I3 =",["3 mA","7 mA","2,5 mA","−3 mA"],"Loi des nœuds : 5 = 2 + I3.")
@@ -134,6 +157,7 @@ E=[{"c":"Révision Salamat","t":"Lois de Kirchhoff","q":"E = 12 V. R1 = 2 kΩ en
 
 out="/* Physique — révision de l'évaluation de A. Salamat */\n"
 out+="PHYS_COURS.unshift(..."+json.dumps(C,ensure_ascii=False)+");\n"
+out+="PHYS_MEMO.unshift(..."+json.dumps(M,ensure_ascii=False)+");\n"
 out+="PHYS_QCM.push(..."+json.dumps(Q,ensure_ascii=False)+");\n"
 out+="PHYS_EXOS.push(..."+json.dumps(E,ensure_ascii=False)+");\n"
 open('data_rev.js','w').write(out);print('ok')
