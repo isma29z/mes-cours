@@ -52,6 +52,61 @@ f = 1 / T        ω = 2π f</pre>
 <ol><li>Amplitude = crête à crête ÷ 2.</li><li>Convertir les µs et ms en secondes avant de calculer f.</li><li>Dans la loi des mailles, respecter le sens de chaque flèche.</li><li>Déphasage : Δt entre deux points <b>identiques</b>, et préciser qui est en retard.</li><li>Toutes les masses au même point.</li></ol>
 """}]
 
+C.append({"a":A,"t":"Corrigé du TD Électricité générale et de l'évaluation","h":"""
+<div class="enbref"><p>Le TD « Électricité générale » (exercices 1 à 5) corrigé pas à pas, puis les questions de l'évaluation avec la bonne réponse et l'erreur à ne pas refaire.</p></div>
+<h3>TD — Exercice 1 (R1 en série avec R2 ∥ R3)</h3>
+<p>R1 = R2 = R3 = 12 Ω, I = 2 A dans R2.</p>
+<ol><li>U<sub>R2</sub> = R2 × I2 = 12 × 2 = <b>24 V</b>.</li>
+<li>R2 et R3 sont en parallèle (entre C et B) : <b>U<sub>R3</sub> = U<sub>R2</sub> = 24 V</b>.</li>
+<li>I3 = U<sub>R3</sub> / R3 = 24 / 12 = <b>2 A</b>.</li>
+<li>Loi des nœuds en C : I<sub>R1</sub> = I2 + I3 = <b>4 A</b>.</li>
+<li>U<sub>R1</sub> = 12 × 4 = <b>48 V</b>.</li>
+<li>Loi des mailles : U<sub>AB</sub> = U<sub>R1</sub> + U<sub>R2</sub> = 48 + 24 = <b>72 V</b>.</li></ol>
+<h3>TD — Exercice 2</h3>
+<p>E = 20 V, I3 = 12,5 mA, R3 = 1 kΩ, R2 = 20 Ω.</p>
+<ol><li>U<sub>R3</sub> = 1000 × 0,0125 = <b>12,5 V</b>.</li>
+<li>Maille M, C, B, M : R2 et R3 sont en parallèle, donc U<sub>R2</sub> = U<sub>R3</sub> = 12,5 V → I2 = 12,5 / 20 = <b>0,625 A</b>.</li>
+<li>Nœud B1 : I1 = I2 + I3 = 0,625 + 0,0125 = <b>0,6375 A</b>.</li>
+<li>Maille avec le générateur : E = U<sub>R1</sub> + U<sub>R3</sub> → U<sub>R1</sub> = 20 − 12,5 = <b>7,5 V</b>, puis R1 = 7,5 / 0,6375 ≈ <b>11,8 Ω</b>.</li></ol>
+<h3>TD — Exercice 3 (potentiomètre)</h3>
+<ol><li>Sans charge, c'est un diviseur de tension : <b>U2 = a × U1</b>. Comme a va de 0 à 1, U2 varie de <b>0 à U1</b>.</li>
+<li>Avec R<sub>u</sub> entre C et B : R<sub>P</sub> = aR × R<sub>u</sub> / (aR + R<sub>u</sub>). Le reste du potentiomètre vaut (1 − a)R, donc
+<b>U2 = U1 × R<sub>P</sub> / (R<sub>P</sub> + (1 − a)R)</b>. La charge fait baisser U2.</li></ol>
+<h3>TD — Exercice 4 (relais)</h3>
+<p>Diviseur de tension : <b>U2 = E × R<sub>L</sub> / (R1 + R<sub>L</sub>)</b> = 15 × 100 / 120 = <b>12,5 V</b>.</p>
+<h3>TD — Exercice 5 (sonde Pt100)</h3>
+<ol><li>R<sub>T</sub> = 100 × (1 + 3,85×10⁻³ × 30) = <b>111,55 Ω</b>.</li>
+<li>2 fils : le courant traverse les deux fils et la sonde : <b>V<sub>mes</sub> = I<sub>mes</sub> × (2r + R<sub>T</sub>)</b>.</li>
+<li>R<sub>mes</sub> = 2r + R<sub>T</sub> = 4 + 111,55 = <b>115,55 Ω</b>.</li>
+<li>θ<sub>mes</sub> = (R<sub>mes</sub>/R0 − 1) / α = 0,1555 / 0,00385 ≈ <b>40,4 °C</b>.</li>
+<li>Δθ = 40,4 − 30 ≈ <b>10,4 °C</b> d'erreur : énorme, à cause des fils.</li>
+<li>3 fils : le 3ᵉ fil n'a pas de courant, il ne fait pas chuter de tension. V2 mesure la chute dans un fil : <b>V2 = r × I<sub>mes</sub></b>.</li>
+<li>V<sub>mes</sub> = 2 r I<sub>mes</sub> + V<sub>RT</sub> → <b>V<sub>RT</sub> = V<sub>mes</sub> − 2 V2</b>.</li>
+<li>La centrale enlève la chute de tension des fils : la mesure ne dépend plus de leur longueur.</li></ol>
+
+<h3>Évaluation — A et B (écriture scientifique, conversions)</h3>
+<ul><li>1 µm = 10⁻⁶ m ; 1 dm = <b>10⁻¹ m</b> ; 1 km = 10³ m ; 1 mm = 10⁻³ m.</li>
+<li>27,5 g = 2,75×10⁻² kg (<b>masse</b>) ; 665 dm = 6,65×10¹ m (<b>longueur</b>) ; 126,3 km/h = 126,3 / 3,6 = 3,508×10¹ <b>m/s</b> (<b>vitesse</b>, unité m/s et pas m·s) ; 1,2 ms = <b>1,2×10⁻³ s</b> (<b>temps</b>) ; 1,35 mΩ = 1,35×10⁻³ Ω (<b>résistance</b>) ; 2,5 kV = 2,5×10³ V (<b>tension</b>).</li></ul>
+<p class="note">Il fallait aussi écrire à chaque fois le type de grandeur (masse, longueur…), et ne sauter aucune ligne.</p>
+<h3>Évaluation — C (lecture d'oscillogramme)</h3>
+<ul><li><b>Base de temps</b> : c'est le réglage « M 5,00 ms » écrit en bas de l'écran → <b>5 ms par division</b> (ce n'est pas une durée du signal).</li>
+<li><b>Calibres</b> : CH1 500 mV/div, CH2 200 mV/div (écrits en bas à gauche).</li>
+<li><b>Période</b> : compter les divisions d'une période × 5 ms. L'oscilloscope affiche aussi 50,0 Hz → <b>T = 1/50 = 20 ms</b> (4 divisions). 3,20 ms était faux.</li>
+<li><b>Amplitude</b> : nombre de divisions entre le centre et le sommet × calibre de <b>la bonne voie</b>. V<sub>PP</sub> = 2 × amplitude (de bas en haut). Ne pas prendre les « −20,7 mV » affichés : c'est le niveau de déclenchement, pas une mesure.</li>
+<li><b>Déphasage</b> : ta formule était bonne, φ = Δt / T × 360, mais avec T = 20 ms et Δt mesuré en divisions × 5 ms.</li></ul>
+<h3>Évaluation — page 2 (lois sur le schéma)</h3>
+<p>Schéma : E, R1 de A à B ; de B, R2 descend vers M ; de B à C, puis R3 et R4 en série jusqu'à D, relié à M.</p>
+<ul><li><b>Fléchage</b> (convention récepteur) : pour chaque résistance, la flèche de tension est <b>opposée</b> à la flèche du courant. Pour le générateur, la flèche de E va du − vers le + (même sens que le courant).</li>
+<li>C-2, nœud B : <b>I<sub>R1</sub> = I<sub>R2</sub> + I<sub>R3</sub></b>.</li>
+<li>C-3, nœud M : <b>I<sub>R2</sub> + I<sub>R4</sub> = I<sub>R1</sub></b>.</li>
+<li>C-4 : I<sub>R3</sub> = I<sub>R4</sub> (en série) ✓.</li>
+<li>C-5, maille BCDM : U<sub>R2</sub> = U<sub>R3</sub> + U<sub>R4</sub> ✓.</li>
+<li>C-6, maille ACDM (elle passe par le générateur) : <b>E = U<sub>R1</sub> + U<sub>R3</sub> + U<sub>R4</sub></b>. Une maille qui passe par le générateur contient toujours E.</li>
+<li>C-7 : R3 + R4 = 17 kΩ, en parallèle avec R2 : R<sub>P</sub> = 17×100/117 ≈ 14,5 kΩ. R<sub>éq</sub> = 10 + 14,5 = 24,5 kΩ → I<sub>R1</sub> = 24/24 500 ≈ 0,98 mA. U<sub>R2</sub> = 14,5 k × 0,98 mA ≈ 14,2 V. I<sub>R4</sub> = 14,2/17 000 ≈ 0,84 mA → <b>U<sub>R4</sub> = 12 000 × 0,84 mA ≈ 10,0 V</b> (ou diviseur : 14,2 × 12/17).</li>
+<li>C-8 : R5 en série avec R2 se place <b>dans la branche de R2</b>, entre B et M (juste au-dessus ou en dessous de R2). Sur le fil du bas, elle serait en série avec tout le circuit.</li></ul>
+<p class="note">La 3ᵉ page du TD (Pt100 et thermistance CTN) était floue sur la photo : elle n'est pas encore corrigée ici.</p>
+"""})
+
 Q=[]
 def q(t,o,e,c="Révision Salamat"): Q.append({"c":c,"q":t,"o":o,"e":e})
 q("À un nœud arrivent I1 = 5 mA ; partent I2 = 2 mA et I3. I3 =",["3 mA","7 mA","2,5 mA","−3 mA"],"Loi des nœuds : 5 = 2 + I3.")
@@ -66,6 +121,10 @@ q("Deux signaux décalés d'une demi-période sont :",["en opposition de phase",
 q("R = 1 kΩ, C = 100 nF : f_c = 1/(2πRC) ≈",["1,6 kHz","10 kHz","160 Hz","16 kHz"],"RC = 10⁻⁴ s.")
 q("Un voltmètre en AC affiche 7,07 V pour un sinus. Amplitude :",["10 V","7,07 V","5 V","14,1 V"],"U_max = U_eff × √2.")
 
+q("Une maille qui passe par le générateur :",["contient toujours E","ne contient jamais E","ne contient que E","n'existe pas"],"Ex. : E = UR1 + UR3 + UR4.")
+q("Base de temps 5 ms/div, une période = 4 divisions. T =",["20 ms","5 ms","1,25 ms","4 ms"],"4 × 5 ms.")
+q("126,3 km/h en m/s :",["35,08 m/s","454,7 m/s","126,3 m/s","3,5 m/s"],"On divise par 3,6.")
+q("Mesure Pt100 à 3 fils : V_RT =",["V_mes − 2 V2","V_mes + 2 V2","V_mes − V2","2 V2"],"On enlève la chute dans les deux fils parcourus par le courant.")
 E=[{"c":"Révision Salamat","t":"Lois de Kirchhoff","q":"E = 12 V. R1 = 2 kΩ en série avec (R2 = 3 kΩ ∥ R3 = 6 kΩ). Calculer le courant I1 dans R1, la tension U1, la tension U23 aux bornes du groupe parallèle, puis I2 et I3, et vérifier la loi des nœuds.",
 "a":"R2 ∥ R3 = 3×6/(3+6) = <b>2 kΩ</b>. R<sub>éq</sub> = 2 + 2 = 4 kΩ → I1 = 12/4000 = <b>3 mA</b>. U1 = 2000 × 0,003 = <b>6 V</b>. Maille : U23 = 12 − 6 = <b>6 V</b>. I2 = 6/3000 = <b>2 mA</b>, I3 = 6/6000 = <b>1 mA</b>. Nœud : 3 = 2 + 1 ✓."},
 {"c":"Révision Salamat","t":"Mesures à l'oscilloscope","q":"Réglages : 1 V/div et 0,2 ms/div. Le sinus fait 5 divisions crête à crête et une période occupe 5 divisions. Donner l'amplitude, T, f et la valeur efficace.",
