@@ -107,6 +107,41 @@ C.append({"a":A,"t":"Corrigé du TD Électricité générale et de l'évaluation
 <p class="note">La 3ᵉ page du TD (Pt100 et thermistance CTN) était floue sur la photo : elle n'est pas encore corrigée ici.</p>
 """})
 
+C.append({"a":A,"t":"Mémo contrôle Salamat (à relire juste avant)","h":"""
+<div class="enbref"><p>L'essentiel en 2 minutes. Le calculateur de déphasage et toutes les formules sont dans l'onglet <b>Mémo</b>.</p></div>
+<h3>1. Fléchage (toujours en premier)</h3>
+<ul><li>Résistance (convention récepteur) : flèche de U <b>opposée</b> à la flèche de I.</li>
+<li>Générateur : flèche de E du − vers le +, dans le <b>même sens</b> que I.</li></ul>
+<h3>2. Nœuds et mailles</h3>
+<ul><li>Nœud : ce qui arrive = ce qui part. Ex. en B : I<sub>R1</sub> = I<sub>R2</sub> + I<sub>R3</sub> ; en M : I<sub>R2</sub> + I<sub>R4</sub> = I<sub>R1</sub>.</li>
+<li>Deux résistances l'une après l'autre sans nœud entre elles : <b>même courant</b> (I<sub>R3</sub> = I<sub>R4</sub>).</li>
+<li>Maille : tour fermé. Si elle passe par le générateur, <b>E est dedans</b> : E = U<sub>R1</sub> + U<sub>R3</sub> + U<sub>R4</sub>.</li>
+<li>Branches en parallèle : <b>même tension</b> (U<sub>R2</sub> = U<sub>R3</sub> + U<sub>R4</sub>).</li></ul>
+<h3>3. Calculer une tension dans un circuit</h3>
+<ol><li>Regrouper : série → on additionne ; parallèle → R1×R2/(R1+R2).</li>
+<li>R<sub>éq</sub> totale → I = E / R<sub>éq</sub>.</li>
+<li>Redescendre avec U = R × I (ou le diviseur de tension).</li></ol>
+<h3>4. Lire l'oscilloscope</h3>
+<ul><li>En bas de l'écran : <b>CH1 500 mV</b> = calibre voie 1 ; <b>CH2 200 mV</b> = calibre voie 2 ; <b>M 5,00 ms</b> = base de temps (par carreau).</li>
+<li>T = carreaux d'une période × base de temps → f = 1/T. Vérifier avec la fréquence affichée (50 Hz → 20 ms).</li>
+<li>Amplitude = carreaux du centre au sommet × calibre de <b>sa</b> voie. V<sub>PP</sub> = 2 × amplitude.</li>
+<li>Déphasage : φ = Δt / T × 360, Δt entre deux points identiques ; courbe à droite = en retard.</li></ul>
+<h3>5. RC et Bode</h3>
+<ul><li>τ = RC ; f<sub>c</sub> = 1/(2πRC) ; G = 20 log(U<sub>s</sub>/U<sub>e</sub>) en dB.</li>
+<li>À f<sub>c</sub> : G = −3 dB et φ = −45° (passe-bas) ou +45° (passe-haut).</li>
+<li>Passe-bas (sortie sur C) : G ≈ 0 dB en basses fréquences, puis descend de 20 dB par décade. Passe-haut (sortie sur R) : l'inverse.</li>
+<li>Bode : axe des fréquences en <b>échelle log</b> (1, 10, 100, 1 k…), une courbe de gain et une de phase.</li></ul>
+<h3>6. Conversions</h3>
+<ul><li>µ 10⁻⁶ · m 10⁻³ · k 10³ · M 10⁶ ; d (déci) 10⁻¹.</li>
+<li>km/h → m/s : ÷ 3,6. Toujours donner l'unité SI et le nom de la grandeur (masse, longueur, temps…).</li></ul>
+<h3>Les 5 pièges de la dernière fois</h3>
+<ol><li>« M 5 ms » n'est pas la période, c'est la base de temps.</li>
+<li>Ne pas prendre la valeur du déclenchement (−20,7 mV) comme mesure.</li>
+<li>Oublier E dans une maille qui passe par le générateur.</li>
+<li>Flèches de tension dans le mauvais sens.</li>
+<li>Laisser une question vide : écrire au moins la formule rapporte des points.</li></ol>
+"""})
+
 M=[["Formulaire — contrôle Salamat",[
 ["U = R × I","loi d'Ohm : U en volts (V), R en ohms (Ω), I en ampères (A)","12 Ω × 2 A = 24 V"],
 ["Σ I arrivent = Σ I partent","loi des nœuds : à un point où se rejoignent 3 fils ou plus","IR1 = IR2 + IR3"],
