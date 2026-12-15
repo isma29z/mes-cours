@@ -8,3 +8,5 @@ Linux — composants tiers
 - Compilateurs GCC 11 / G++ 11, binutils 2.38 et glibc 2.35 (GPL / LGPL) : paquets i386 d'Ubuntu 22.04 (jammy),
   sources sur https://launchpad.net/ubuntu/+source/gcc-11 , /binutils , /glibc (toolchain.tar.xz)
 - xzwasm (MIT, avec xz-embedded, domaine public) : https://github.com/SteveSanderson/xzwasm — modifié (copie des blocs décompressés)
+
+nano 7.2 (GPLv3, https://www.nano-editor.org) et ncurses 6.4 (licence MIT/X11) compiles en statique i386 pour la VM.

@@ -13,7 +13,12 @@ button{background:#1a1f29;color:#e8eaf0;border:1px solid #2a303c;border-radius:9
 button:hover{background:#232a36}
 .win{flex:1;display:flex;flex-direction:column;margin:12px;border-radius:10px;overflow:hidden;border:1px solid #1d222c;min-height:0}
 .bar{background:#2b2e36;color:#cfd3dc;font-size:.8rem;padding:6px 12px;display:flex;gap:8px;align-items:center}
-.dot{width:11px;height:11px;border-radius:50%;background:#555}
+.dot{width:12px;height:12px;border-radius:50%;background:#555;border:0;padding:0;cursor:pointer}
+.d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}.dot:hover{filter:brightness(1.2)}
+.tools{margin-left:auto;display:flex;gap:6px}.tools button{padding:2px 9px;font-size:.75rem;border-radius:7px}
+.menu{position:absolute;right:12px;top:4px;z-index:5;background:#1a1f29;border:1px solid #2a303c;border-radius:9px;padding:6px;display:none;min-width:220px;max-height:60vh;overflow:auto;font-size:.82rem}
+.menu.on{display:block}.menu a,.menu label{display:block;padding:6px 8px;border-radius:6px;color:#e8eaf0;text-decoration:none;cursor:pointer}.menu a:hover,.menu label:hover{background:#232a36}.menu i{color:#7d8696;font-style:normal;display:block;padding:4px 8px}
+body.max .top,body.max .help{display:none}body.max .win{margin:0;border:0;border-radius:0}
 #term{flex:1;background:#10131b;padding:6px 4px 4px 8px;min-height:0}
 .boot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#10131b;color:#9aa3b2;font-size:.9rem}
 .wrap{position:relative;flex:1;display:flex;min-height:0}
@@ -23,9 +28,11 @@ button:hover{background:#232a36}
 body.embed .top,body.embed .help{display:none}body.embed .win{margin:0;border:0;border-radius:0}
 </style></head><body>
 <div class="top"><a href="../../#accueil" target="_top">← Retour</a><h1>Linux</h1><span class="st" id="st">Démarrage…</span><button id="rb">Redémarrer</button></div>
-<div class="win"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:6px">Terminal — user@linux</span></div>
-<div class="wrap"><div id="term"></div><div class="boot" id="boot"><span id="bt">Téléchargement de la VM (≈ 18 Mo)…</span><div class="prog"><i id="pg"></i></div></div></div></div>
-<p class="help">Vraie VM Linux (Alpine, noyau 6.12) qui tourne dans ton navigateur. Utilisateur <code>user</code> / <code>user</code>, administrateur : <code>su -</code> (mot de passe <code>root</code>). Éditeur : <code>vi</code>. Compilateurs : <code>gcc</code> et <code>g++</code> (ils se chargent en arrière-plan après le démarrage ; compiler un programme C++ prend environ 30 s). Pas d'Internet dans la VM, et tout est remis à zéro quand tu fermes la page.</p>
+<div class="win" id="win"><div class="bar"><button class="dot d1" id="bx" title="Revenir à la taille normale"></button><button class="dot d2" id="bf" title="Plein écran (Échap pour sortir)"></button><button class="dot d3" id="bm" title="Agrandir : seulement le terminal"></button><span style="margin-left:6px">Terminal — user@linux</span>
+<span class="tools"><button id="bfi">Fichiers ▾</button><button id="bsv">Enregistrer l'état</button><button id="bld">Ouvrir un état</button></span></div>
+<input type="file" id="fimp" multiple hidden><input type="file" id="fst" accept=".gz,.v86" hidden>
+<div class="wrap"><div class="menu" id="menu"></div><div id="term"></div><div class="boot" id="boot"><span id="bt">Téléchargement de la VM (≈ 18 Mo)…</span><div class="prog"><i id="pg"></i></div></div></div></div>
+<p class="help">Vraie VM Linux (Alpine, noyau 6.12) qui tourne dans ton navigateur. Utilisateur <code>user</code> / <code>user</code>, administrateur : <code>su -</code> (mot de passe <code>root</code>). Éditeurs : <code>nano fichier.cpp</code> (Ctrl+O enregistrer, Ctrl+X quitter) ou <code>vi</code>. Compilateurs : <code>gcc</code> et <code>g++</code> (ils se chargent en arrière-plan après le démarrage ; compiler un programme C++ prend environ 30 s). Pour garder ton code : range-le dans <code>~/partage</code> puis <b>Fichiers ▾</b> pour le télécharger (ou importer un fichier du PC). <b>Enregistrer l'état</b> télécharge toute la machine (fichiers, programmes ouverts) ; <b>Ouvrir un état</b> la reprend plus tard. Boutons ronds : vert = terminal seul, jaune = plein écran, rouge = taille normale. Pas d'Internet dans la VM.</p>
 <script src="xterm.js"></script><script src="addon-fit.js"></script><script src="libv86.js"></script><script src="xzwasm.js"></script><script src="loader.js"></script>
 <script>
 if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');
@@ -51,7 +58,7 @@ function start(){
   bios:{url:'seabios.bin'},vga_bios:{url:'vgabios.bin'},bzimage:{url:'bzimage'},initrd:{url:'initrd.img'},filesystem:{},
   cmdline:`console=ttyS0,115200 quiet loglevel=3 rdinit=/init acpi=off pci=nomsi cols=${cols} rows=${rows} now=${Math.floor(Date.now()/1000)}`,
   autostart:true,disable_keyboard:true,disable_mouse:true,disable_speaker:true});
- const me=emu;emu.add_listener('emulator-ready',()=>loadTC(me));
+ const me=emu;emu.add_listener('emulator-ready',()=>{try{shareDir(me);}catch(e){console.error(e);}loadTC(me);});
  emu.add_listener('serial0-output-byte',b=>{
   if(!ready){ready=true;boot.style.display='none';if(!/prêts/.test(st.textContent))st.textContent='VM allumée';term.focus();}
   term.write(Uint8Array.of(b));});
@@ -59,5 +66,46 @@ function start(){
 term.onData(d=>{if(emu)emu.serial0_send(d);});
 addEventListener('resize',()=>{fit.fit();});
 document.getElementById('rb').onclick=()=>{if(emu){emu.destroy();}start();};
+
+// ---- dossier partagé ~/partage (= /partage dans le 9p) ----
+function shareDir(e){const fs=e.fs9p;let r=fs.SearchPath('/partage');let id=r.id;
+ if(id===-1){id=fs.CreateDirectory('partage',0);}fs.inodes[id].mode=0x41FF;fs.inodes[id].uid=1000;fs.inodes[id].gid=1000;return id;}
+function listShare(fs,dir,pre,out){for(const [n,id] of fs.inodes[dir].direntries||[]){if(n==='.'||n==='..')continue;const m=fs.inodes[id].mode&0xF000;
+ if(m===0x4000)listShare(fs,id,pre+n+'/',out);else if(m===0x8000)out.push(pre+n);}return out;}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
+const menu=document.getElementById('menu');
+document.getElementById('bfi').onclick=async ev=>{ev.stopPropagation();if(menu.classList.toggle('on')===false)return;
+ if(!emu||!emu.fs9p){menu.innerHTML='<i>La VM démarre…</i>';return;}
+ const fs=emu.fs9p,dir=shareDir(emu),files=listShare(fs,dir,'',[]);
+ menu.innerHTML='<label for="fimp">⬆ Importer depuis le PC…</label>'+(files.length?'<i>Télécharger :</i>'+files.map(f=>'<a data-f="'+f.replace(/"/g,'&quot;')+'">⬇ '+f.replace(/</g,'&lt;')+'</a>').join(''):'<i>~/partage est vide. Dans le terminal : cp hello.cpp ~/partage/</i>');};
+menu.onclick=async ev=>{const a=ev.target.closest('a[data-f]');if(!a)return;const f=a.dataset.f;
+ const data=await emu.read_file('/partage/'+f);dl(new Blob([data]),f.split('/').pop());};
+addEventListener('click',ev=>{if(!menu.contains(ev.target))menu.classList.remove('on');});
+document.getElementById('fimp').onchange=async ev=>{const fs=emu.fs9p,dir=shareDir(emu);
+ for(const f of ev.target.files){const buf=new Uint8Array(await f.arrayBuffer());const old=fs.SearchPath('/partage/'+f.name);
+  if(old.id!==-1)fs.Unlink(dir,f.name);const id=await fs.CreateBinaryFile(f.name,dir,buf);fs.inodes[id].mode=0x81B6;fs.inodes[id].uid=1000;fs.inodes[id].gid=1000;}
+ st.textContent='Importé dans ~/partage : '+[...ev.target.files].map(f=>f.name).join(', ');ev.target.value='';menu.classList.remove('on');term.focus();};
+// ---- états de la machine ----
+async function gz(buf,mode){const cs=mode?new CompressionStream('gzip'):new DecompressionStream('gzip');
+ return new Response(new Blob([buf]).stream().pipeThrough(cs)).arrayBuffer();}
+document.getElementById('bsv').onclick=async()=>{if(!emu||!ready)return;st.textContent='Enregistrement de la machine…';
+ try{const raw=await emu.save_state();const z=await gz(raw,true);const d=new Date();
+  dl(new Blob([z]),'linux-'+d.toISOString().slice(0,16).replace(/[:T]/g,'-')+'.v86.gz');
+  st.textContent='État enregistré ('+Math.round(z.byteLength/1048576)+' Mo) — garde le fichier pour le rouvrir';}
+ catch(e){console.error(e);st.textContent='Échec de l\'enregistrement';}term.focus();};
+document.getElementById('bld').onclick=()=>document.getElementById('fst').click();
+document.getElementById('fst').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f||!emu)return;
+ st.textContent='Ouverture de l\'état…';
+ try{let buf=await f.arrayBuffer();const h=new Uint8Array(buf,0,2);if(h[0]===0x1f&&h[1]===0x8b)buf=await gz(buf,false);
+  await emu.restore_state(buf);ready=true;boot.style.display='none';term.reset();emu.serial0_send('\x0c');
+  st.textContent='État restauré ('+f.name+')';}
+ catch(e){console.error(e);st.textContent='Ce fichier n\'est pas un état valide de cette VM';}term.focus();};
+// ---- fenêtre : agrandir / plein écran / normal ----
+const win=document.getElementById('win');
+function refit(){setTimeout(()=>{fit.fit();},60);}
+document.getElementById('bm').onclick=()=>{document.body.classList.toggle('max');refit();term.focus();};
+document.getElementById('bf').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else{(win.requestFullscreen||win.webkitRequestFullscreen).call(win);}term.focus();};
+document.getElementById('bx').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();document.body.classList.remove('max');refit();term.focus();};
+document.addEventListener('fullscreenchange',refit);
 start();
 </script></body></html>
