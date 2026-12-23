@@ -39,6 +39,7 @@ const DEFAULTS={reseaux:{cours:DEF_COURS,memo:MEMO,qcm:QCM_BANK,exos:EXOS,tp:TPS
  web:{cours:WEB_COURS,memo:WEB_MEMO,qcm:WEB_QCM,exos:WEB_EXOS,tp:WEB_TPS,pieges:WEB_PIEGES,ds:{real:'',blanc:WEB_DS},docs:AMI.web.docs},
  prog:{cours:PROG_S.cours,tp:PROG_S.tp,qcm:AMI.prog.qcm,exos:AMI.prog.exos,docs:AMI.prog.docs},
  maths:{cours:AMI.maths.cours.concat(MATHS_COURS),memo:MATHS_MEMO,qcm:AMI.maths.qcm.concat(MATHS_QCM),exos:AMI.maths.exos.concat(MATHS_EXOS),pieges:MATHS_PIEGES,docs:AMI.maths.docs},
+ cge:{cours:CGE_COURS,qcm:CGE_QCM,exos:CGE_EXOS},
  physique:{cours:PHYS_S.cours.concat(PHYS_COURS),tp:PHYS_S.tp,memo:PHYS_MEMO,qcm:AMI.physique.qcm.concat(PHYS_QCM),exos:AMI.physique.exos.concat(PHYS_EXOS),pieges:PHYS_PIEGES,ds:{real:'',blanc:PHYS_DS},docs:AMI.physique.docs}};
 function defOf(id,sec){const d=DEFAULTS[id]&&DEFAULTS[id][sec];return clone(d!==undefined?d:EMPTY[sec]);}
 
